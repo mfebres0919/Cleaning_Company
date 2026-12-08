@@ -6,12 +6,14 @@
     <title>Cleaning Price Estimator | Bright Haven Cleaning</title>
     <meta name="description" content="Build your own cleaning package and see a price range update as you go. Download your estimate and bring it to your free consultation with Bright Haven.">
 
-    <link rel="preload" href="../fonts/poppins-latin-800.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="../fonts/poppins-latin-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin>
 
     <link rel="preload" as="image" type="image/webp" href="../images/hero-3-m.webp" media="(max-width: 47.99rem)">
     <link rel="preload" as="image" type="image/webp" href="../images/hero-3.webp" media="(min-width: 48rem)">
 
+    <!-- Tiny, not deferred: applies a saved dark mode before the page draws -->
+    <script src="../javascript/theme-init.js"></script>
     <link rel="stylesheet" href="../css/global.css">
     <link rel="stylesheet" href="../css/builder.css">
     <!-- Lenis 1.1.13 (smooth scrolling), self-hosted. Started in global.js -->
@@ -80,12 +82,20 @@
                 <span class="logo-text">Bright Haven<small>Cleaning Services</small></span>
             </a>
 
-            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-                <span class="visually-hidden">Menu</span>
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-                <span class="nav-toggle-bar"></span>
-            </button>
+            <!-- Light / dark mode switch (javascript/global.js) -->
+                <div class="header-actions">
+                    <button class="theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+                        <span class="visually-hidden">Dark mode</span>
+                        <svg class="theme-toggle-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                        <svg class="theme-toggle-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    </button>
+                <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                    <span class="visually-hidden">Menu</span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                    <span class="nav-toggle-bar"></span>
+                </button>
+                </div>
 
             <nav class="site-nav" id="site-nav" aria-label="Main">
                 <ul class="nav-list">

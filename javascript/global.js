@@ -164,3 +164,44 @@
         });
     });
 })();
+
+// Light / dark mode switch. Light is the default; the choice is saved for next time
+// (javascript/theme-init.js applies it before the page draws).
+(function () {
+    const buttons = document.querySelectorAll("[data-theme-toggle]");
+    if (!buttons.length) return;
+
+    const root = document.documentElement;
+    const isDark = function () {
+        return root.getAttribute("data-theme") === "dark";
+    };
+
+    function sync() {
+        buttons.forEach(function (button) {
+            button.setAttribute("aria-pressed", String(isDark()));
+        });
+    }
+
+    function setTheme(dark) {
+        root.classList.add("theme-switching");
+        window.setTimeout(function () {
+            root.classList.remove("theme-switching");
+        }, 450);
+
+        if (dark) root.setAttribute("data-theme", "dark");
+        else root.removeAttribute("data-theme");
+        try {
+            localStorage.setItem("bh-theme", dark ? "dark" : "light");
+        } catch (error) {
+            // Storage blocked: the choice just won't be remembered
+        }
+        sync();
+    }
+
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            setTheme(!isDark());
+        });
+    });
+    sync();
+})();

@@ -103,7 +103,7 @@
 .hero-title {
     /* Poppins runs wide: 2.125rem keeps "Professional" inside a 320px screen */
     font-size: clamp(2.125rem, 6vw, 4.25rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.02em;
 }
@@ -154,7 +154,7 @@
 
 .hero-form-title {
     font-size: clamp(1.5rem, 3vw, 1.875rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.2;
 }
 
@@ -288,10 +288,10 @@
     max-width: 46rem;
     margin-top: 1rem;
     font-size: clamp(2.25rem, 5.5vw, 4rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.035em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .services-tabs {
@@ -323,9 +323,9 @@
     padding: 0.5rem 1.125rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     font-size: 0.9375rem;
-    font-weight: 700;
+    font-weight: 600;
     color: var(--color-text-muted);
     text-align: left;
     transition: color 350ms ease, background-color 350ms ease, border-color 350ms ease;
@@ -333,14 +333,14 @@
 
 .services-tab-number {
     font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--color-primary);
+    font-weight: 600;
+    color: var(--color-link);
     font-variant-numeric: tabular-nums;
     transition: color 350ms ease;
 }
 
 .services-tab:hover {
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .services-tab.is-active {
@@ -365,7 +365,7 @@
     padding: 0.75rem;
     border: 1px solid rgba(29, 95, 209, 0.1);
     border-radius: calc(var(--radius) * 2.5);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     box-shadow: 0 2rem 3.5rem -2.25rem rgba(11, 42, 111, 0.4);
 }
 
@@ -405,12 +405,12 @@
     left: -0.375rem;
     bottom: 1.25rem;
     padding: 0.5rem 1rem;
-    border: 2px solid var(--color-white);
+    border: 2px solid var(--color-card);
     border-radius: var(--radius-pill);
-    background-color: #cfe3fb;
+    background-color: var(--color-tint);
     font-size: 0.875rem;
-    font-weight: 800;
-    color: #0b2a6f;
+    font-weight: 700;
+    color: var(--color-tint-text);
     box-shadow: 0 0.75rem 1.5rem -0.5rem rgba(11, 42, 111, 0.45);
     transform: rotate(-5deg);
 }
@@ -425,10 +425,10 @@
 
 .services-panel-title {
     font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.15;
     letter-spacing: -0.02em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .services-panel-text {
@@ -444,10 +444,10 @@
 .services-panel-chips li {
     padding: 0.375rem 0.875rem;
     border-radius: var(--radius-pill);
-    background-color: #e4eefc;
+    background-color: var(--color-tint);
     font-size: 0.875rem;
-    font-weight: 700;
-    color: #0b2a6f;
+    font-weight: 600;
+    color: var(--color-tint-text);
 }
 
 .services-panel-link {
@@ -456,7 +456,7 @@
 
 .services-panel-build {
     margin-top: -0.75rem;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .services-header-actions {
@@ -516,13 +516,13 @@
         border-radius: 0;
         background-color: transparent;
         font-size: 1.375rem;
-        color: #66708a;
+        color: var(--color-text-soft);
     }
 
     .services-tab-number {
         width: 1.5rem;
         font-size: 0.8125rem;
-        color: #66708a;
+        color: var(--color-text-soft);
     }
 
     .services-tab::after {
@@ -540,17 +540,17 @@
     }
 
     .services-tab:hover {
-        color: var(--color-dark);
+        color: var(--color-heading);
     }
 
     .services-tab.is-active {
-        border-color: var(--color-dark);
+        border-color: var(--color-heading);
         background-color: transparent;
-        color: var(--color-dark);
+        color: var(--color-heading);
     }
 
     .services-tab.is-active .services-tab-number {
-        color: var(--color-primary);
+        color: var(--color-link);
     }
 
     .services-tab.is-active::after {
@@ -565,7 +565,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    background-color: var(--color-white);
+    background-color: var(--color-card);
 }
 
 /* Soft layered curves in brand colors (images/decor/shadow-curves-brand.svg).
@@ -595,7 +595,7 @@
 }
 
 .gallery-intro .eyebrow {
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .gallery-cta {
@@ -652,12 +652,12 @@
     width: 2.75rem;
     height: 2.75rem;
     overflow: hidden;
-    border: 3px solid var(--color-white);
+    border: 3px solid var(--color-card);
     border-radius: 50%;
     background-color: var(--color-dark);
     color: var(--color-white);
     font-size: 0.8125rem;
-    font-weight: 800;
+    font-weight: 700;
     box-shadow: 0 0.5rem 1rem -0.5rem rgba(29, 95, 209, 0.5);
 }
 
@@ -675,9 +675,9 @@
 .review-quote blockquote {
     margin: 0;
     font-size: 1.0625rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.5;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .review-quote figcaption {
@@ -687,7 +687,7 @@
 }
 
 .review-quote figcaption strong {
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 /* Filter tabs: gradient fades in rather than snapping */
@@ -705,10 +705,10 @@
     padding: 0.625rem 1.25rem;
     border: 1px solid var(--color-border);
     border-radius: var(--radius-pill);
-    background-color: var(--color-white);
-    color: var(--color-dark);
+    background-color: var(--color-card);
+    color: var(--color-heading);
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     --hover-fill: var(--gradient-brand);
@@ -774,7 +774,7 @@
     padding: 0.375rem 0.875rem;
     border-radius: var(--radius-pill);
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
     color: var(--color-white);
@@ -868,17 +868,17 @@
 
 .ba-category {
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .ba-title {
     font-size: 1.375rem;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.25;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .ba-text {
@@ -919,9 +919,9 @@
 
 .gallery-count {
     min-width: 3rem;
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
-    color: var(--color-dark);
+    color: var(--color-heading);
     font-variant-numeric: tabular-nums;
 }
 
@@ -932,8 +932,8 @@
     height: 3rem;
     border: 1px solid var(--color-border);
     border-radius: 50%;
-    background-color: var(--color-white);
-    color: var(--color-primary);
+    background-color: var(--color-card);
+    color: var(--color-link);
 }
 
 .gallery-arrow svg {
@@ -1005,7 +1005,7 @@
 .quiz-progress-text {
     margin-top: 0.5rem;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     color: rgba(255, 255, 255, 0.8);
 }
 
@@ -1051,7 +1051,7 @@
     margin-bottom: 0.875rem;
     padding: 0;
     font-size: 1.1875rem;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.3;
 }
 
@@ -1065,7 +1065,7 @@
 }
 
 .quiz-optional {
-    font-weight: 500;
+    font-weight: 400;
     opacity: 0.8;
 }
 
@@ -1122,7 +1122,7 @@
 }
 
 .quiz-option-title {
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.3;
 }
 
@@ -1164,7 +1164,7 @@
     margin-bottom: 0.5rem;
     padding: 0;
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.85);
@@ -1193,7 +1193,7 @@
     border-radius: var(--radius);
     background-color: rgba(255, 255, 255, 0.06);
     font-size: 0.9375rem;
-    font-weight: 700;
+    font-weight: 600;
     line-height: 1.25;
     text-align: center;
     transition: border-color 200ms ease, background-color 200ms ease;
@@ -1202,13 +1202,13 @@
 
 .quiz-chip small {
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 400;
     color: rgba(255, 255, 255, 0.85);
 }
 
 .quiz-chip-check span::before {
     content: "+";
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quiz-chip-check input:checked + span::before {
@@ -1216,7 +1216,7 @@
 }
 
 .quiz-zip-result {
-    font-weight: 700;
+    font-weight: 600;
     color: #9af2c1;
 }
 
@@ -1233,7 +1233,7 @@
     border-radius: 0.375rem;
     background-color: rgba(255, 159, 178, 0.12);
     font-size: 0.9375rem;
-    font-weight: 700;
+    font-weight: 600;
     color: #ffc2cf;
 }
 
@@ -1247,7 +1247,7 @@
     border-radius: var(--radius);
     background-color: rgba(58, 160, 255, 0.16);
     font-size: 0.9375rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 .quiz-photo-perk svg {
@@ -1319,7 +1319,7 @@
 }
 
 .quiz-upload-title {
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .quiz-upload-title-more {
@@ -1404,8 +1404,8 @@
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 50%;
-    background-color: var(--color-white);
-    color: var(--color-dark);
+    background-color: var(--color-card);
+    color: var(--color-heading);
     box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.35);
 }
 
@@ -1426,7 +1426,7 @@
     border-radius: inherit;
     background-color: rgba(11, 20, 38, 0.88);
     font-size: 0.9375rem;
-    font-weight: 700;
+    font-weight: 600;
     animation: upload-overlay-in 200ms ease;
 }
 
@@ -1499,7 +1499,7 @@
 
 .quiz-upload-status {
     font-size: 0.875rem;
-    font-weight: 700;
+    font-weight: 600;
 }
 
 /* Contact details */
@@ -1554,7 +1554,7 @@
     padding: 0 0.875rem 0 0.5rem;
     border-radius: var(--radius-pill);
     font-size: 0.875rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.03em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.9);
@@ -1598,7 +1598,7 @@
 
 .quiz-result-heading {
     font-size: clamp(1.375rem, 3vw, 1.625rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.25;
 }
 
@@ -1615,7 +1615,7 @@
 
 .quiz-result-label {
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.85);
@@ -1623,7 +1623,7 @@
 
 .quiz-result-price {
     font-size: clamp(2rem, 6vw, 2.625rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.15;
     background-image: linear-gradient(110deg, #b9e3ff 0%, #5cb8ff 100%);
     -webkit-background-clip: text;
@@ -1810,7 +1810,7 @@
 .about-visit {
     position: absolute;
     right: 0;
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     box-shadow: 0 1.5rem 3rem -1rem rgba(11, 42, 111, 0.3);
 }
 
@@ -1833,7 +1833,7 @@
     border-radius: 50%;
     background-color: var(--color-primary);
     color: var(--color-white);
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .about-notice-text {
@@ -1845,7 +1845,7 @@
 
 .about-notice-text strong {
     font-size: 0.875rem;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .about-notice-check {
@@ -1855,8 +1855,8 @@
     width: 1.75rem;
     height: 1.75rem;
     border-radius: 50%;
-    background-color: #e3f8ec;
-    color: #137a43;
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
 }
 
 .about-notice-check svg {
@@ -1883,18 +1883,18 @@
 .about-visit-tag {
     padding: 0.125rem 0.5rem;
     border-radius: var(--radius-pill);
-    background-color: #e6f0fd;
+    background-color: var(--color-tint);
     font-size: 0.6875rem;
-    font-weight: 700;
-    color: #0b3d91;
+    font-weight: 600;
+    color: var(--color-tint-text);
     white-space: nowrap;
 }
 
 .about-visit-title {
     margin: 0.5rem 0 0.625rem;
     font-size: 1.0625rem;
-    font-weight: 800;
-    color: var(--color-dark);
+    font-weight: 700;
+    color: var(--color-heading);
 }
 
 .about-visit-list {
@@ -1912,8 +1912,8 @@
 }
 
 .about-visit-done {
-    font-weight: 700;
-    color: #137a43;
+    font-weight: 600;
+    color: var(--color-success);
 }
 
 .about-visit-team {
@@ -1923,7 +1923,7 @@
 
 .about-visit-team strong {
     font-size: 0.9375rem;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .about-visit-bar {
@@ -1931,7 +1931,7 @@
     border-radius: var(--radius-pill);
     background-color: var(--color-primary);
     color: var(--color-white);
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
 }
 
@@ -1944,10 +1944,10 @@
 
 .about-eyebrow {
     font-size: 0.8125rem;
-    font-weight: 700;
+    font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .about-title {
@@ -1955,15 +1955,15 @@
     font-size: clamp(2.5rem, 6vw, 4rem);
     line-height: 1.05;
     letter-spacing: -0.03em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .about-title-strong {
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .about-title-light {
-    font-weight: 500;
+    font-weight: 400;
 }
 
 .about-text {
@@ -1980,7 +1980,7 @@
 .about-checks li {
     position: relative;
     padding-left: 2.25rem;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 /* Check in a soft circle */
@@ -1994,7 +1994,7 @@
     border-radius: 50%;
     background:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='m7 12.5 3.5 3.5L17 9' stroke='%231d5fd1' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 0.875rem no-repeat,
-        #dfeafc;
+        var(--color-tint);
 }
 
 .about-cta {
@@ -2088,10 +2088,10 @@
 
 .reviews-score-number {
     font-size: clamp(3.5rem, 7vw, 4.5rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: -0.04em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .reviews-score-stars,
@@ -2128,10 +2128,10 @@
 .reviews-title {
     display: grid;
     font-size: clamp(2.5rem, 5.5vw, 3.75rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.08;
     letter-spacing: -0.03em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 /* Keeps the descenders of "weekend" from being clipped by the gradient */
@@ -2219,10 +2219,10 @@
     padding: 0 1.125rem;
     border: 1px solid var(--color-input-border);
     border-radius: var(--radius-pill);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-dark);
+    font-weight: 600;
+    color: var(--color-heading);
 }
 
 .reviews-pause:hover {
@@ -2250,7 +2250,7 @@
     padding: 1.5rem;
     border: 1px solid var(--color-border);
     border-radius: calc(var(--radius) * 1.75);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     box-shadow: 0 1rem 2rem -1.75rem rgba(11, 42, 111, 0.35);
 }
 
@@ -2268,7 +2268,7 @@
 
 .review-card blockquote {
     margin: 0;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .review-tag {
@@ -2278,10 +2278,10 @@
     gap: 0.375rem;
     padding: 0.25rem 0.75rem;
     border-radius: var(--radius-pill);
-    background-color: #eaf3fe;
+    background-color: var(--color-tint);
     font-size: 0.8125rem;
-    font-weight: 700;
-    color: #0b3d91;
+    font-weight: 600;
+    color: var(--color-tint-text);
 }
 
 .review-tag svg {
@@ -2304,7 +2304,7 @@
 .review-author strong {
     display: block;
     font-size: 1rem;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .review-initials {
@@ -2314,10 +2314,10 @@
     width: 2.75rem;
     height: 2.75rem;
     border-radius: 50%;
-    background-color: #e6f0fd;
-    color: #0b3d91;
+    background-color: var(--color-tint);
+    color: var(--color-tint-text);
     font-size: 0.8125rem;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 /* Tablet and up: two columns drifting up and down */
@@ -2387,10 +2387,10 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.8125rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .faq-eyebrow::before {
@@ -2405,15 +2405,15 @@
     margin-top: 1rem;
     max-width: 34rem;
     font-size: clamp(2.25rem, 5vw, 3.5rem);
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.035em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 /* Large text, so 3:1 contrast is enough; this gray is about 4.3:1 */
 .faq-title-muted {
-    color: #66708a;
+    color: var(--color-text-soft);
 }
 
 .faq-filters {
@@ -2440,7 +2440,7 @@
 .faq-item {
     border: 1px solid var(--color-border);
     border-radius: calc(var(--radius) * 1.25);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     box-shadow: 0 0.5rem 1.25rem -1rem rgba(11, 42, 111, 0.3);
     /* Same 420ms timing as the slide in script.js, so color and height move together */
     transition: background-color 420ms var(--ease-smooth), border-color 420ms var(--ease-smooth), box-shadow 420ms ease;
@@ -2465,8 +2465,8 @@
     min-height: 3.5rem;
     padding: 1rem 1.375rem;
     border-radius: calc(var(--radius) * 1.25);
-    font-weight: 700;
-    color: var(--color-dark);
+    font-weight: 600;
+    color: var(--color-heading);
     list-style: none;
     cursor: pointer;
     transition: color 420ms var(--ease-smooth);
@@ -2546,7 +2546,7 @@
     overflow: hidden;
     border: 1px solid rgba(29, 95, 209, 0.14);
     border-radius: calc(var(--radius) * 2);
-    background-color: #eaf3fe;
+    background-color: var(--color-tint);
     box-shadow: 0 1.75rem 3rem -2rem rgba(11, 42, 111, 0.45);
 }
 
@@ -2569,10 +2569,10 @@
 .faq-contact-name {
     margin-top: 0.75rem;
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.02em;
-    color: var(--color-dark);
+    color: var(--color-heading);
 }
 
 .faq-contact-role {
@@ -2587,13 +2587,13 @@
     gap: 0.875rem;
     margin-top: 1.5rem;
     font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--color-dark);
+    font-weight: 600;
+    color: var(--color-heading);
     transition: color 200ms ease;
 }
 
 .faq-contact-phone:hover {
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .faq-contact-phone-icon {
@@ -2602,8 +2602,8 @@
     width: 2.5rem;
     height: 2.5rem;
     border-radius: 50%;
-    background-color: var(--color-white);
-    color: var(--color-primary);
+    background-color: var(--color-card);
+    color: var(--color-link);
     box-shadow: 0 0.5rem 1rem -0.5rem rgba(11, 42, 111, 0.35);
 }
 
@@ -2629,7 +2629,7 @@
     border-radius: var(--radius-pill);
     background-color: var(--color-dark);
     color: var(--color-white);
-    font-weight: 700;
+    font-weight: 600;
     --hover-fill: var(--gradient-brand);
 }
 
@@ -2680,7 +2680,7 @@
 }
 
 .contact-info .eyebrow {
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .contact-methods {
@@ -2697,9 +2697,9 @@
     padding: 1rem;
     border: 1px solid var(--color-border);
     border-radius: calc(var(--radius) * 1.25);
-    background-color: var(--color-white);
-    font-weight: 700;
-    color: var(--color-dark);
+    background-color: var(--color-card);
+    font-weight: 600;
+    color: var(--color-heading);
     overflow-wrap: anywhere;
     transition: border-color 300ms ease, transform 300ms var(--ease-smooth);
 }
@@ -2728,10 +2728,10 @@ a.contact-method:hover {
 .contact-method-label {
     display: block;
     font-size: 0.75rem;
-    font-weight: 800;
+    font-weight: 700;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 /* Service area map: placeholder until script.js swaps in the Google Map near scroll */
@@ -2766,8 +2766,8 @@ a.contact-method:hover {
     place-content: center;
     justify-items: center;
     gap: 0.5rem;
-    font-weight: 700;
-    color: var(--color-primary);
+    font-weight: 600;
+    color: var(--color-link);
 }
 
 .contact-map-placeholder svg {
@@ -2789,11 +2789,11 @@ a.contact-method:hover {
     max-width: calc(100% - 2rem);
     padding: 0.5rem 1rem 0.5rem 0.75rem;
     border-radius: var(--radius-pill);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     box-shadow: 0 0.75rem 1.5rem -0.5rem rgba(11, 42, 111, 0.4);
     font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-dark);
+    font-weight: 600;
+    color: var(--color-heading);
     pointer-events: none;
 }
 
@@ -2801,7 +2801,7 @@ a.contact-method:hover {
     width: 1.125rem;
     height: 1.125rem;
     flex-shrink: 0;
-    color: var(--color-primary);
+    color: var(--color-link);
 }
 
 .contact-card {
@@ -2826,8 +2826,8 @@ a.contact-method:hover {
 
 .contact-card-title {
     font-size: 1.5rem;
-    font-weight: 800;
-    color: var(--color-dark);
+    font-weight: 700;
+    color: var(--color-heading);
 }
 
 .contact-card-text {
@@ -2887,10 +2887,10 @@ a.contact-method:hover {
     padding: 0.375rem 1rem;
     border: 1px solid var(--color-input-border);
     border-radius: var(--radius-pill);
-    background-color: var(--color-white);
+    background-color: var(--color-card);
     font-size: 0.875rem;
-    font-weight: 700;
-    color: var(--color-dark);
+    font-weight: 600;
+    color: var(--color-heading);
     pointer-events: none;
     transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease;
 }
@@ -2919,8 +2919,8 @@ a.contact-method:hover {
 .contact-success-title {
     margin: 0;
     font-size: 1.375rem;
-    font-weight: 800;
-    color: var(--color-dark);
+    font-weight: 700;
+    color: var(--color-heading);
 }
 
 .contact-success-title:focus {
@@ -2976,4 +2976,16 @@ a.contact-method:hover {
     .contact-form textarea {
         flex: 1;
     }
+}
+
+/* ==========================================================================
+   Dark mode touch-ups (homepage)
+   ========================================================================== */
+/* The light curves would glow on navy; keep them as a faint texture */
+:root[data-theme="dark"] .gallery::before {
+    opacity: 0.06;
+}
+
+:root[data-theme="dark"] .faq-contact-wrap::before {
+    background: linear-gradient(135deg, rgba(58, 160, 255, 0.35) 0%, rgba(29, 95, 209, 0.35) 100%);
 }
