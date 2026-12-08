@@ -412,3 +412,28 @@
 
     filters.hidden = false;
 })();
+
+// Openings teaser (end of Services): the next three open slots from openings-data.js
+(function () {
+    const list = document.querySelector("[data-teaser-list]");
+    if (!list || typeof BHOpenings === "undefined") return;
+
+    BHOpenings.list().slice(0, 3).forEach(function (opening) {
+        const item = document.createElement("li");
+        item.className = "openings-teaser-item";
+
+        const when = document.createElement("strong");
+        when.textContent = BHOpenings.dayLabel(opening.date) + " · " + opening.windowLabel;
+        const where = document.createElement("span");
+        where.textContent = opening.area;
+        item.append(when, where);
+
+        if (opening.isDeal) {
+            const deal = document.createElement("span");
+            deal.className = "openings-teaser-deal";
+            deal.textContent = "Save " + Math.round(opening.discount * 100) + "%";
+            item.append(deal);
+        }
+        list.append(item);
+    });
+})();

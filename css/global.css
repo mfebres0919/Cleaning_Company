@@ -1358,3 +1358,260 @@ html.lenis body {
         padding: 0 0.75rem;
     }
 }
+
+
+/* ==========================================================================
+   Page intro (sub-pages: package builder, openings): photo + overlay like
+   the homepage hero, breadcrumb, title, intro and 1-2-3 steps
+   ==========================================================================
+   Choice chips: pill buttons for radio / checkbox choices on light cards
+   ========================================================================== */
+.page-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.page-hero-photo,
+.page-hero-photo img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+}
+
+.page-hero-photo img {
+    object-fit: cover;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(120deg,
+            rgba(11, 20, 38, 0.82) 0%,
+            rgba(11, 20, 38, 0.62) 45%,
+            rgba(11, 20, 38, 0.3) 80%,
+            rgba(11, 20, 38, 0.15) 100%),
+        linear-gradient(120deg,
+            rgba(29, 95, 209, 0.55) 0%,
+            rgba(58, 160, 255, 0.3) 50%,
+            rgba(58, 160, 255, 0) 85%);
+}
+
+.page-hero-inner {
+    display: grid;
+    gap: 1.25rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) calc(clamp(3rem, 7vw, 5rem) + var(--divider-height));
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.breadcrumb a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.breadcrumb a:hover {
+    color: var(--color-white);
+}
+
+.page-title {
+    max-width: 40rem;
+    font-size: clamp(2.125rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.page-title-accent {
+    display: block;
+    padding-bottom: 0.08em;
+    background-image: linear-gradient(110deg, #8fd3ff 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.page-intro {
+    max-width: 36rem;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.page-steps {
+    display: flex;
+    max-width: 44rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.page-steps li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.page-steps span {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.14);
+    font-size: 0.8125rem;
+}
+
+.choice-group {
+    min-width: 0;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.choice-group-label {
+    margin-bottom: 0.625rem;
+    padding: 0;
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.choice-chip {
+    position: relative;
+    display: grid;
+}
+
+.choice-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.choice-chip:hover span {
+    border-color: var(--color-primary);
+}
+
+.choice-chip input:focus-visible + span {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.choice-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.choice-chips-wide {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.choice-chip span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--color-input-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    pointer-events: none;
+    transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease;
+}
+
+.choice-chips-wide .choice-chip span {
+    justify-content: space-between;
+    border-radius: var(--radius);
+}
+
+.choice-chip small {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-link);
+}
+
+.choice-chip input:checked + span {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.choice-chip input:checked + span small {
+    color: var(--color-white);
+}
+
+.choice-chip-check span::before {
+    content: "+";
+    margin-right: auto;
+    font-weight: 700;
+    order: -1;
+}
+
+.choice-chip-check input:checked + span::before {
+    content: "\2713";
+}
+
+.choice-chips-wide .choice-chip-check span {
+    justify-content: flex-start;
+}
+
+.choice-chips-wide .choice-chip small {
+    margin-left: auto;
+}
+
+.choice-chip-check span::before {
+    margin-right: 0;
+}
+
+.page-hero .divider-back {
+    opacity: 0.45;
+}
+
+.page-hero .divider-mid {
+    opacity: 0.35;
+}
+
+@media (min-width: 40rem) {
+    .choice-chips-wide {
+        grid-template-columns: 1fr 1fr;
+    }
+}

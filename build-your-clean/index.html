@@ -117,14 +117,14 @@
 
     <main id="main">
         <!-- ============================== Intro ============================== -->
-        <section class="builder-hero" aria-labelledby="builder-title">
-            <picture class="builder-hero-photo" aria-hidden="true">
+        <section class="page-hero" aria-labelledby="page-title">
+            <picture class="page-hero-photo" aria-hidden="true">
                 <source media="(max-width: 47.99rem)" srcset="../images/hero-3-m.webp" type="image/webp">
                 <source media="(max-width: 47.99rem)" srcset="../images/hero-3-m.jpg" type="image/jpeg">
                 <source srcset="../images/hero-3.webp" type="image/webp">
                 <img src="../images/hero-3.jpg" alt="" width="1672" height="941" decoding="async" fetchpriority="high">
             </picture>
-            <div class="builder-hero-inner">
+            <div class="page-hero-inner">
                 <nav class="breadcrumb" aria-label="Breadcrumb">
                     <ol>
                         <li><a href="../">Home</a></li>
@@ -133,9 +133,9 @@
                     </ol>
                 </nav>
                 <p class="eyebrow">Package Builder</p>
-                <h1 class="builder-title" id="builder-title">Build Your <span class="builder-title-accent">Cleaning Package</span></h1>
-                <p class="builder-intro">Pick what you need and watch your price range update as you go. Then download your estimate and bring it to your free consultation.</p>
-                <ol class="builder-how">
+                <h1 class="page-title" id="page-title">Build Your <span class="page-title-accent">Cleaning Package</span></h1>
+                <p class="page-intro">Pick what you need and watch your price range update as you go. Then download your estimate and bring it to your free consultation.</p>
+                <ol class="page-steps">
                     <li><span aria-hidden="true">1</span> Choose your options</li>
                     <li><span aria-hidden="true">2</span> See your price range</li>
                     <li><span aria-hidden="true">3</span> Download &amp; bring it to your consultation</li>
@@ -223,15 +223,15 @@
                                 </div>
                             </div>
                         </div>
-                        <fieldset class="builder-group">
-                            <legend class="builder-group-label">Square footage</legend>
-                            <div class="builder-chips">
-                                <label class="builder-chip"><input type="radio" name="size" value="xs"><span>Under 1,000</span></label>
-                                <label class="builder-chip"><input type="radio" name="size" value="s" checked><span>1,000 &ndash; 2,000</span></label>
-                                <label class="builder-chip"><input type="radio" name="size" value="m"><span>2,000 &ndash; 3,000</span></label>
-                                <label class="builder-chip"><input type="radio" name="size" value="l"><span>3,000 &ndash; 4,000</span></label>
-                                <label class="builder-chip"><input type="radio" name="size" value="xl"><span>4,000+</span></label>
-                                <label class="builder-chip"><input type="radio" name="size" value="unsure"><span>Not sure</span></label>
+                        <fieldset class="choice-group">
+                            <legend class="choice-group-label">Square footage</legend>
+                            <div class="choice-chips">
+                                <label class="choice-chip"><input type="radio" name="size" value="xs"><span>Under 1,000</span></label>
+                                <label class="choice-chip"><input type="radio" name="size" value="s" checked><span>1,000 &ndash; 2,000</span></label>
+                                <label class="choice-chip"><input type="radio" name="size" value="m"><span>2,000 &ndash; 3,000</span></label>
+                                <label class="choice-chip"><input type="radio" name="size" value="l"><span>3,000 &ndash; 4,000</span></label>
+                                <label class="choice-chip"><input type="radio" name="size" value="xl"><span>4,000+</span></label>
+                                <label class="choice-chip"><input type="radio" name="size" value="unsure"><span>Not sure</span></label>
                             </div>
                         </fieldset>
                     </fieldset>
@@ -256,11 +256,11 @@
                                     <span class="builder-option-box"><span class="builder-option-title">It&rsquo;s been a while</span><span class="builder-option-text">Months since a real clean</span></span>
                                 </label>
                         </div>
-                        <fieldset class="builder-group">
-                            <legend class="builder-group-label">Any pets?</legend>
-                            <div class="builder-chips">
-                                <label class="builder-chip"><input type="radio" name="pets" value="no" checked><span>No pets</span></label>
-                                <label class="builder-chip"><input type="radio" name="pets" value="yes"><span>Yes, pets</span></label>
+                        <fieldset class="choice-group">
+                            <legend class="choice-group-label">Any pets?</legend>
+                            <div class="choice-chips">
+                                <label class="choice-chip"><input type="radio" name="pets" value="no" checked><span>No pets</span></label>
+                                <label class="choice-chip"><input type="radio" name="pets" value="yes"><span>Yes, pets</span></label>
                             </div>
                         </fieldset>
                     </fieldset>
@@ -289,13 +289,13 @@
 
                     <fieldset class="builder-card" data-home-only>
                         <legend class="builder-card-title"><span class="builder-step" aria-hidden="true" data-step-number>5</span>Add extras <span class="builder-optional">(optional)</span></legend>
-                        <div class="builder-chips builder-chips-wide">
-                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="oven"><span>Inside the oven<small data-extra-price="oven"></small></span></label>
-                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="fridge"><span>Inside the fridge<small data-extra-price="fridge"></small></span></label>
-                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="cabinets"><span>Inside cabinets<small data-extra-price="cabinets"></small></span></label>
-                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="windows"><span>Interior windows<small data-extra-price="windows"></small></span></label>
-                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="baseboards"><span>Baseboards<small data-extra-price="baseboards"></small></span></label>
-                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="laundry"><span>Laundry &amp; folding<small data-extra-price="laundry"></small></span></label>
+                        <div class="choice-chips choice-chips-wide">
+                                <label class="choice-chip choice-chip-check"><input type="checkbox" name="extras" value="oven"><span>Inside the oven<small data-extra-price="oven"></small></span></label>
+                                <label class="choice-chip choice-chip-check"><input type="checkbox" name="extras" value="fridge"><span>Inside the fridge<small data-extra-price="fridge"></small></span></label>
+                                <label class="choice-chip choice-chip-check"><input type="checkbox" name="extras" value="cabinets"><span>Inside cabinets<small data-extra-price="cabinets"></small></span></label>
+                                <label class="choice-chip choice-chip-check"><input type="checkbox" name="extras" value="windows"><span>Interior windows<small data-extra-price="windows"></small></span></label>
+                                <label class="choice-chip choice-chip-check"><input type="checkbox" name="extras" value="baseboards"><span>Baseboards<small data-extra-price="baseboards"></small></span></label>
+                                <label class="choice-chip choice-chip-check"><input type="checkbox" name="extras" value="laundry"><span>Laundry &amp; folding<small data-extra-price="laundry"></small></span></label>
                         </div>
                     </fieldset>
                 </form>
@@ -373,6 +373,8 @@
                     <li><a href="../#reviews">Reviews</a></li>
                     <li><a href="../#faq">FAQ</a></li>
                     <li><a href="../#estimate">Instant Estimate</a></li>
+                    <li><a href="../openings/">Open Slots</a></li>
+                    <li><a href="./" aria-current="page">Package Builder</a></li>
                 </ul>
             </nav>
 

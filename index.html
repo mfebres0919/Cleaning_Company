@@ -19,6 +19,7 @@
     <script src="javascript/vendor/lenis.min.js" defer></script>
     <script src="javascript/global.js" defer></script>
     <script src="javascript/script.js" defer></script>
+    <script src="javascript/openings-data.js" defer></script>
     <script src="javascript/pricing.js" defer></script>
     <script src="javascript/estimate.js" defer></script>
 </head>
@@ -644,6 +645,20 @@
                     </div>
                     </div>
                 </div>
+
+                <!-- Openings teaser: next open slots (javascript/script.js; data in javascript/openings-data.js) -->
+                <div class="openings-teaser">
+                    <div class="openings-teaser-text">
+                        <p class="openings-teaser-kicker"><span class="openings-teaser-dot" aria-hidden="true"></span>Openings this week</p>
+                        <h3 class="openings-teaser-title">Need a clean soon? Grab an open slot.</h3>
+                        <p class="openings-teaser-copy">Cancellations and crew-nearby deals, posted as they open up.</p>
+                    </div>
+                    <ul class="openings-teaser-list" data-teaser-list></ul>
+                    <a class="button openings-teaser-cta" href="openings/">
+                        See All Openings
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -1249,6 +1264,8 @@
                     <li><a href="#reviews">Reviews</a></li>
                     <li><a href="#faq">FAQ</a></li>
                     <li><a href="#estimate">Instant Estimate</a></li>
+                    <li><a href="openings/">Open Slots</a></li>
+                    <li><a href="build-your-clean/">Package Builder</a></li>
                 </ul>
             </nav>
 

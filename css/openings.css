@@ -1,0 +1,854 @@
+/* ==========================================================================
+   Openings page (openings/). The photo intro and choice chips are shared:
+   see "Page intro" in global.css.
+   ========================================================================== */
+
+/* ---------- Board ---------- */
+.openings {
+    background-color: var(--color-surface);
+}
+
+.openings-header {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.openings-header > div {
+    display: grid;
+    gap: 1rem;
+}
+
+.openings-header .eyebrow {
+    color: var(--color-link);
+}
+
+.openings-count {
+    justify-self: start;
+    padding: 0.375rem 0.875rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-heading);
+    box-shadow: 0 0.5rem 1rem -0.75rem rgba(11, 42, 111, 0.5);
+}
+
+.openings-count:empty {
+    display: none;
+}
+
+/* Filters: one horizontal bar of pills that scrolls sideways when it doesn't fit */
+.openings-filters {
+    position: relative;
+    margin-bottom: 2rem;
+    padding: 0.375rem;
+    border: 1px solid rgba(29, 95, 209, 0.12);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    box-shadow: 0 1rem 2rem -1.75rem rgba(11, 42, 111, 0.45);
+}
+
+.openings-filters-track {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    border-radius: var(--radius-pill);
+}
+
+.openings-filters-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Soft fades on the edge(s) that have more pills past them */
+.openings-filters.fade-end .openings-filters-track {
+    -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent);
+    mask-image: linear-gradient(90deg, #000 85%, transparent);
+}
+
+.openings-filters.fade-start .openings-filters-track {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%);
+    mask-image: linear-gradient(90deg, transparent, #000 15%);
+}
+
+.openings-filters.fade-start.fade-end .openings-filters-track {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.openings-filter {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.625rem 0.5rem 1rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+    color: var(--color-heading);
+    scroll-snap-align: center;
+    transition: background-color 250ms ease, color 250ms ease;
+}
+
+.openings-filter:hover {
+    background-color: var(--color-tint);
+}
+
+.openings-filter.is-active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: 0 0.5rem 1rem -0.5rem rgba(29, 95, 209, 0.8);
+}
+
+.openings-filter:focus-visible {
+    outline-offset: -3px;
+}
+
+.openings-filter-count {
+    display: grid;
+    place-items: center;
+    min-width: 1.5rem;
+    height: 1.5rem;
+    padding: 0 0.375rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-tint);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-tint-text);
+}
+
+.openings-filter.is-active .openings-filter-count {
+    background-color: rgba(255, 255, 255, 0.22);
+    color: var(--color-white);
+}
+
+.openings-filter-badge {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-left: -0.375rem;
+    border-radius: 50%;
+    background-color: #ffd23f;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #3d2600;
+}
+
+.openings-filters-divider {
+    flex-shrink: 0;
+    width: 1px;
+    height: 1.5rem;
+    margin: 0 0.375rem;
+    background-color: var(--color-border);
+}
+
+/* Spotlight cards on top, the week schedule board below */
+.openings-board {
+    display: grid;
+    gap: 2rem;
+}
+
+.openings-empty {
+    padding: 1.25rem;
+    border-radius: calc(var(--radius) * 1.5);
+    background-color: var(--color-card);
+}
+
+/* ---------- Spotlight ---------- */
+.spotlight {
+    display: grid;
+    gap: 1.25rem;
+}
+
+.spotlight-card {
+    position: relative;
+    display: grid;
+    gap: 0.5rem;
+    justify-items: start;
+    padding: 1.75rem 1.5rem;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 2.5);
+    box-shadow: 0 2rem 3.5rem -2.25rem rgba(11, 42, 111, 0.55);
+}
+
+.spotlight-card-next {
+    background:
+        radial-gradient(circle at 92% 8%, rgba(58, 160, 255, 0.4) 0%, transparent 45%),
+        var(--color-navy);
+    color: var(--color-white);
+}
+
+.spotlight-card-deal {
+    border: 2px dashed rgba(29, 95, 209, 0.45);
+    background-color: var(--color-card);
+    color: var(--color-heading);
+}
+
+.spotlight-kicker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.spotlight-card-next .spotlight-kicker {
+    color: #8fd3ff;
+}
+
+.spotlight-card-deal .spotlight-kicker {
+    color: var(--color-link);
+}
+
+/* Live dot on "Next available" */
+.spotlight-card-next .spotlight-kicker::before {
+    content: "";
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 50%;
+    background-color: #5fd38d;
+    box-shadow: 0 0 0 4px rgba(95, 211, 141, 0.25);
+}
+
+.spotlight-when {
+    font-size: clamp(1.625rem, 4vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+.spotlight-meta {
+    font-size: 1rem;
+}
+
+.spotlight-card-next .spotlight-meta {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.spotlight-card-deal .spotlight-meta {
+    color: var(--color-text-muted);
+}
+
+.spotlight-button {
+    margin-top: 0.75rem;
+}
+
+.spotlight-card-next .spotlight-button {
+    background: var(--color-white);
+    color: var(--color-navy);
+    --hover-fill: linear-gradient(110deg, #8fd3ff 0%, #3aa0ff 100%);
+}
+
+/* Rotated "-15%" stamp */
+.deal-stamp {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 4.25rem;
+    height: 4.25rem;
+    border: 3px dashed #7a4a00;
+    border-radius: 50%;
+    background-color: #ffd23f;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #3d2600;
+    transform: rotate(-12deg);
+    box-shadow: 0 0.75rem 1.5rem -0.75rem rgba(122, 74, 0, 0.6);
+}
+
+/* ---------- Tags (spotlight cards) ---------- */
+.opening-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.375rem;
+}
+
+.opening-tag {
+    padding: 0.125rem 0.625rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-tint);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-tint-text);
+}
+
+.opening-tag-cancellation {
+    background-color: #fff2d6;
+    color: #7a4a00;
+}
+
+:root[data-theme="dark"] .opening-tag-cancellation {
+    background-color: rgba(255, 196, 92, 0.16);
+    color: #ffd58a;
+}
+
+.spotlight-card-next .opening-tag {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: var(--color-white);
+}
+
+/* ---------- Schedule board ---------- */
+.schedule {
+    padding: 1.25rem 1rem;
+    border: 1px solid rgba(29, 95, 209, 0.12);
+    border-radius: calc(var(--radius) * 2.5);
+    background-color: var(--color-card);
+    box-shadow: 0 2rem 3.5rem -2.25rem rgba(11, 42, 111, 0.4);
+}
+
+.schedule-head {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+}
+
+.schedule-week {
+    display: grid;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.schedule-week strong {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.schedule-week span {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.schedule-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-input-border);
+    border-radius: 50%;
+    background-color: var(--color-card);
+    color: var(--color-link);
+    transition: background-color 250ms ease, color 250ms ease, transform 250ms var(--ease-smooth);
+}
+
+.schedule-arrow:hover:not(:disabled) {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.schedule-arrow:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.schedule-arrow svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.schedule-legend {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.375rem 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+}
+
+.schedule-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.legend-swatch {
+    width: 1rem;
+    height: 0.75rem;
+    border-radius: 0.25rem;
+}
+
+/* Phones: one row per day (day | morning | midday | afternoon) */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: 3rem repeat(3, minmax(0, 1fr));
+    gap: 0.375rem;
+}
+
+.schedule-label {
+    display: grid;
+    align-content: end;
+    padding: 0 0.125rem 0.25rem;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.schedule-label strong {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-heading);
+}
+
+.schedule-label small {
+    font-size: 0.6875rem;
+    color: var(--color-text-muted);
+}
+
+.schedule-day {
+    display: grid;
+    place-content: center;
+    min-height: 3.75rem;
+    border-radius: 0.625rem;
+    text-align: center;
+    line-height: 1.15;
+}
+
+.schedule-day small {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+}
+
+.schedule-day strong {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.schedule-day.is-today {
+    background-color: var(--color-primary);
+}
+
+.schedule-day.is-today small,
+.schedule-day.is-today strong {
+    color: var(--color-white);
+}
+
+/* Slots */
+.slot {
+    position: relative;
+    display: grid;
+    place-content: center;
+    gap: 0.125rem;
+    min-height: 3.75rem;
+    padding: 0.375rem;
+    border-radius: 0.625rem;
+    font-size: 0.75rem;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.slot.is-booked,
+.legend-swatch.is-booked {
+    background:
+        repeating-linear-gradient(135deg, rgba(11, 20, 38, 0.07) 0 6px, transparent 6px 12px),
+        var(--color-surface);
+    color: var(--color-text-soft);
+}
+
+:root[data-theme="dark"] .slot.is-booked,
+:root[data-theme="dark"] .legend-swatch.is-booked {
+    background:
+        repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 6px, transparent 6px 12px),
+        var(--color-surface);
+}
+
+.slot.is-past {
+    background-color: transparent;
+    border: 1px dashed var(--color-border);
+}
+
+.slot.is-open,
+.legend-swatch.is-open {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.slot.is-open {
+    cursor: pointer;
+    box-shadow: 0 0.75rem 1.25rem -0.875rem rgba(29, 95, 209, 0.9);
+    transition: transform 200ms var(--ease-smooth), box-shadow 200ms ease, background-color 200ms ease;
+}
+
+.slot.is-open:hover {
+    background-color: var(--color-navy);
+    transform: translateY(-2px);
+    box-shadow: 0 1rem 1.5rem -0.875rem rgba(29, 95, 209, 1);
+}
+
+.slot.is-deal,
+.legend-swatch.is-deal {
+    background-color: #ffd23f;
+    color: #3d2600;
+}
+
+.slot.is-deal:hover {
+    background-color: #ffc107;
+}
+
+.slot.is-dimmed {
+    opacity: 0.35;
+}
+
+.slot-status {
+    font-weight: 700;
+    font-size: 0.8125rem;
+}
+
+.slot-area {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.deal-stamp-small {
+    top: -0.5rem;
+    right: -0.375rem;
+    width: auto;
+    height: auto;
+    padding: 0.125rem 0.375rem;
+    border-width: 2px;
+    border-radius: 0.375rem;
+    background-color: var(--color-white);
+    font-size: 0.6875rem;
+    box-shadow: 0 0.375rem 0.75rem -0.375rem rgba(122, 74, 0, 0.6);
+}
+
+@media (min-width: 40rem) {
+    .schedule {
+        padding: 1.5rem;
+    }
+
+    .schedule-head {
+        grid-template-columns: auto auto auto 1fr;
+        gap: 1rem;
+    }
+
+    .schedule-week {
+        text-align: left;
+    }
+
+    .schedule-legend {
+        grid-column: auto;
+        justify-content: flex-end;
+    }
+
+    .schedule-grid {
+        grid-template-columns: 4rem repeat(3, minmax(0, 1fr));
+    }
+}
+
+/* Large screens: days across the top, time windows down the side */
+@media (min-width: 64rem) {
+    .spotlight {
+        grid-template-columns: 1.4fr 1fr;
+        align-items: stretch;
+    }
+
+    .spotlight-card {
+        padding: 2rem 2.25rem;
+    }
+
+    .schedule {
+        padding: 2rem;
+    }
+
+    .schedule-grid {
+        grid-auto-flow: column;
+        grid-template-columns: 7.5rem;
+        grid-auto-columns: minmax(0, 1fr);
+        grid-template-rows: auto repeat(3, 5.25rem);
+        gap: 0.5rem;
+    }
+
+    .schedule-label {
+        align-content: center;
+        padding: 0 0.75rem 0 0;
+        text-align: left;
+    }
+
+    .schedule-label strong {
+        font-size: 0.9375rem;
+    }
+
+    .schedule-label small {
+        font-size: 0.75rem;
+    }
+
+    .schedule-day {
+        min-height: 0;
+        padding: 0.5rem 0;
+    }
+
+    .slot {
+        min-height: 0;
+        font-size: 0.8125rem;
+    }
+
+    .slot-status {
+        font-size: 0.9375rem;
+    }
+}
+
+@media (min-width: 48rem) {
+    .openings-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: end;
+    }
+}
+
+/* ---------- "Don't see a time?" strip: last-minute text/call + 2-field waitlist ---------- */
+.openings-more {
+    background-color: var(--color-bg);
+}
+
+.more-card {
+    padding: 2rem 1.5rem;
+    border: 1px solid rgba(29, 95, 209, 0.12);
+    border-radius: calc(var(--radius) * 2.5);
+    background-color: var(--color-surface);
+    box-shadow: 0 2rem 3.5rem -2.25rem rgba(11, 42, 111, 0.4);
+}
+
+.more-title {
+    font-size: clamp(1.625rem, 3.5vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-align: center;
+    color: var(--color-heading);
+}
+
+.more-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+}
+
+.more-option {
+    display: grid;
+    align-content: start;
+    gap: 0.625rem;
+    padding: 1.5rem;
+    border-radius: calc(var(--radius) * 2);
+    background-color: var(--color-card);
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.more-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 0.75rem;
+    background-color: var(--color-tint);
+    color: var(--color-link);
+}
+
+.more-icon svg {
+    width: 1.375rem;
+    height: 1.375rem;
+}
+
+.more-option-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.more-option-text {
+    color: var(--color-text-muted);
+}
+
+.more-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.more-form {
+    margin-top: 0.25rem;
+}
+
+.more-fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 0.75rem;
+}
+
+.openings-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.openings-fields {
+    display: grid;
+    gap: 1rem;
+}
+
+.openings-form .form-input {
+    border-color: var(--color-input-border);
+}
+
+.openings-form .form-input:focus {
+    border-color: var(--color-primary);
+}
+
+.openings-consent {
+    display: flex;
+    gap: 0.625rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-text-muted);
+}
+
+.openings-consent input {
+    flex-shrink: 0;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0.125rem 0 0;
+    accent-color: var(--color-primary);
+}
+
+.openings-success {
+    display: grid;
+    gap: 0.5rem;
+    color: var(--color-text-muted);
+}
+
+.openings-success-title {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-heading);
+}
+
+.openings-success-title:focus {
+    outline: none;
+}
+
+@media (min-width: 30rem) {
+    .openings-fields {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .openings-field-full {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 48rem) {
+    .more-card {
+        padding: 2.5rem;
+    }
+
+    .more-option {
+        padding: 2rem;
+    }
+}
+
+@media (min-width: 64rem) {
+    .more-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ---------- Request dialog ---------- */
+.claim-dialog {
+    width: min(34rem, calc(100% - 2rem));
+    max-height: calc(100dvh - 2rem);
+    padding: 0;
+    border: 0;
+    border-radius: calc(var(--radius) * 2);
+    background-color: var(--color-card);
+    color: var(--color-text);
+    box-shadow: 0 2rem 4rem -1rem rgba(11, 20, 38, 0.6);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.claim-dialog::backdrop {
+    background-color: rgba(11, 20, 38, 0.6);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .claim-dialog[open] {
+        animation: claim-in 300ms var(--ease-smooth);
+    }
+}
+
+@keyframes claim-in {
+    from { transform: translateY(1rem) scale(0.98); filter: opacity(0); }
+    to { transform: none; filter: none; }
+}
+
+.claim-dialog-inner {
+    position: relative;
+    padding: 2rem 1.5rem 1.75rem;
+}
+
+.claim-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--color-tint);
+    color: var(--color-heading);
+    transition: background-color 250ms ease;
+}
+
+.claim-close:hover {
+    background-color: var(--color-surface);
+}
+
+.claim-close svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+
+.claim-kicker {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-link);
+}
+
+.claim-title {
+    margin: 0.375rem 3rem 0 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-heading);
+}
+
+.claim-meta {
+    margin: 0.25rem 0 1.5rem;
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+    .claim-dialog-inner {
+        padding: 2.5rem 2.25rem 2.25rem;
+    }
+}
