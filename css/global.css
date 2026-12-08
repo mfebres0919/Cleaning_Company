@@ -1,25 +1,26 @@
 /* ==========================================================================
    Fonts (self-hosted)
    ========================================================================== */
+/* Poppins, Latin subset, from @fontsource/poppins 5.0.14 */
 @font-face {
-    font-family: "Plus Jakarta Sans";
-    src: url("../fonts/plus-jakarta-sans-500.woff2") format("woff2");
+    font-family: "Poppins";
+    src: url("../fonts/poppins-latin-500.woff2") format("woff2");
     font-weight: 500;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Plus Jakarta Sans";
-    src: url("../fonts/plus-jakarta-sans-700.woff2") format("woff2");
+    font-family: "Poppins";
+    src: url("../fonts/poppins-latin-700.woff2") format("woff2");
     font-weight: 700;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Plus Jakarta Sans";
-    src: url("../fonts/plus-jakarta-sans-800.woff2") format("woff2");
+    font-family: "Poppins";
+    src: url("../fonts/poppins-latin-800.woff2") format("woff2");
     font-weight: 800;
     font-style: normal;
     font-display: swap;
@@ -43,7 +44,7 @@
     /* Lighter blues for decoration on dark backgrounds (no text on it) */
     --gradient-light: linear-gradient(110deg, #8fd3ff 0%, var(--color-accent) 100%);
 
-    --font-body: "Plus Jakarta Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Poppins", Arial, sans-serif;
 
     --radius: 0.75rem;
     --radius-pill: 999px;
@@ -89,6 +90,9 @@ html {
 }
 
 body {
+    /* Safety net against sideways scrolling. clip (not hidden) keeps sticky elements working. */
+    overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
     background-color: var(--color-white);
     color: var(--color-text);
@@ -496,7 +500,7 @@ button {
     letter-spacing: 0.02em;
 }
 
-/* Phone menu button: navy rounded square with three short white lines */
+/* Phone menu button: rounded square in the brand gradient with three short white lines */
 .nav-toggle {
     display: flex;
     flex-direction: column;
@@ -506,14 +510,16 @@ button {
     height: 2.75rem;
     padding: 0 0.75rem;
     border-radius: 0.625rem;
-    background-color: var(--color-navy);
-    box-shadow: 0 0.5rem 1rem -0.5rem rgba(11, 42, 111, 0.6);
-    transition: background-color 250ms ease, transform 250ms ease;
+    background: var(--gradient-brand);
+    box-shadow: 0 0.5rem 1rem -0.5rem rgba(58, 160, 255, 0.6);
+    transition: box-shadow 250ms ease;
 }
 
+/* Same deeper gradient the buttons fill with on hover */
 .nav-toggle:hover,
 .nav-toggle[aria-expanded="true"] {
-    background-color: var(--color-primary);
+    background: linear-gradient(110deg, #0b3d91 0%, #061a47 100%);
+    box-shadow: 0 0.75rem 1.25rem -0.5rem rgba(58, 160, 255, 0.7);
 }
 
 .nav-toggle-bar {
@@ -899,9 +905,9 @@ button {
     bottom: calc(0.75rem + env(safe-area-inset-bottom));
     z-index: 45;
     display: grid;
-    grid-template-columns: auto auto 1fr;
-    gap: 0.5rem;
-    padding: 0.5rem;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    gap: 0.375rem;
+    padding: 0.375rem;
     border-radius: var(--radius-pill);
     background-color: var(--color-dark);
     box-shadow: 0 1rem 2rem -0.5rem rgba(11, 20, 38, 0.5);
@@ -920,8 +926,10 @@ button {
     align-items: center;
     justify-content: center;
     gap: 0.375rem;
+    min-width: 0;
     min-height: 2.75rem;
-    padding: 0 0.875rem;
+    padding: 0 0.75rem;
+    white-space: nowrap;
     border-radius: var(--radius-pill);
     background-color: rgba(255, 255, 255, 0.12);
     color: var(--color-white);
@@ -932,6 +940,23 @@ button {
 .mobile-bar-link svg {
     width: 1.125rem;
     height: 1.125rem;
+    flex-shrink: 0;
+}
+
+/* Smallest phones: Call and Text drop their icons so everything fits on one row */
+.mobile-bar-link:not(.mobile-bar-quote) svg {
+    display: none;
+}
+
+@media (min-width: 22.5rem) {
+    .mobile-bar {
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+
+    .mobile-bar-link:not(.mobile-bar-quote) svg {
+        display: block;
+    }
 }
 
 .mobile-bar-quote {
