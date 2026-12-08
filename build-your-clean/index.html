@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaning Price Estimator | Bright Haven Cleaning</title>
+    <meta name="description" content="Build your own cleaning package and see a price range update as you go. Download your estimate and bring it to your free consultation with Bright Haven.">
+
+    <link rel="preload" href="../fonts/plus-jakarta-sans-800.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="../fonts/plus-jakarta-sans-500.woff2" as="font" type="font/woff2" crossorigin>
+
+    <link rel="preload" as="image" type="image/webp" href="../images/hero-3-m.webp" media="(max-width: 47.99rem)">
+    <link rel="preload" as="image" type="image/webp" href="../images/hero-3.webp" media="(min-width: 48rem)">
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/builder.css">
+    <!-- Lenis 1.1.13 (smooth scrolling), self-hosted. Started in global.js -->
+    <script src="../javascript/vendor/lenis.min.js" defer></script>
+    <script src="../javascript/global.js" defer></script>
+    <script src="../javascript/pricing.js" defer></script>
+    <script src="../javascript/builder.js" defer></script>
+</head>
+<body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============================== Top bar ============================== -->
+    <div class="top-bar">
+        <div class="top-bar-inner">
+            <ul class="top-bar-info">
+                <li class="top-bar-item">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    Mon – Sat: 8:00 am – 6:00 pm
+                </li>
+                <li class="top-bar-item">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 4h3.5l1.8 4.5-2.3 1.4a11 11 0 0 0 6.1 6.1l1.4-2.3L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <a href="tel:+15550107788">(555) 010-7788</a>
+                </li>
+                <li class="top-bar-item top-bar-item-email">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                    <a href="mailto:hello@brighthavencleaning.com">hello@brighthavencleaning.com</a>
+                </li>
+            </ul>
+
+            <ul class="top-bar-social">
+                <li>
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8.5a.5.5 0 0 1 .5-.5Z"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.25" fill="currentColor"/></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" aria-label="Google reviews">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ============================== Header ============================== -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a class="logo" href="../" aria-label="Bright Haven Cleaning home">
+                <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="24" r="23" fill="url(#logo-gradient)"/>
+                    <path d="M24 11c3.5 4 5.5 7.5 5.5 11a5.5 5.5 0 0 1-11 0c0-3.5 2-7 5.5-11Z" fill="#ffffff"/>
+                    <path d="M14 30c2.5 4.5 6 7 10 7s7.5-2.5 10-7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="m35 12 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#ffffff"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#1d5fd1"/>
+                            <stop offset="1" stop-color="#3aa0ff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="logo-text">Bright Haven<small>Cleaning Services</small></span>
+            </a>
+
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="visually-hidden">Menu</span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+                <span class="nav-toggle-bar"></span>
+            </button>
+
+            <nav class="site-nav" id="site-nav" aria-label="Main">
+                <ul class="nav-list">
+                    <!-- The builder is part of Services, so Services shows as current -->
+                    <li><a class="nav-link is-current" href="../#services" aria-current="true">Services</a></li>
+                    <li><a class="nav-link" href="../#results">Gallery</a></li>
+                    <li><a class="nav-link" href="../#about">About</a></li>
+                    <li><a class="nav-link" href="../#reviews">Reviews</a></li>
+                    <li><a class="nav-link" href="../#faq">FAQ</a></li>
+                    <li><a class="nav-link" href="../#contact">Contact</a></li>
+                </ul>
+                <a class="button nav-cta" href="../#estimate">
+                    Book Online
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ============================== Intro ============================== -->
+        <section class="builder-hero" aria-labelledby="builder-title">
+            <picture class="builder-hero-photo" aria-hidden="true">
+                <source media="(max-width: 47.99rem)" srcset="../images/hero-3-m.webp" type="image/webp">
+                <source media="(max-width: 47.99rem)" srcset="../images/hero-3-m.jpg" type="image/jpeg">
+                <source srcset="../images/hero-3.webp" type="image/webp">
+                <img src="../images/hero-3.jpg" alt="" width="1672" height="941" decoding="async" fetchpriority="high">
+            </picture>
+            <div class="builder-hero-inner">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+                    <ol>
+                        <li><a href="../">Home</a></li>
+                        <li><a href="../#services">Services</a></li>
+                        <li aria-current="page">Package Builder</li>
+                    </ol>
+                </nav>
+                <p class="eyebrow">Package Builder</p>
+                <h1 class="builder-title" id="builder-title">Build Your <span class="builder-title-accent">Cleaning Package</span></h1>
+                <p class="builder-intro">Pick what you need and watch your price range update as you go. Then download your estimate and bring it to your free consultation.</p>
+                <ol class="builder-how">
+                    <li><span aria-hidden="true">1</span> Choose your options</li>
+                    <li><span aria-hidden="true">2</span> See your price range</li>
+                    <li><span aria-hidden="true">3</span> Download &amp; bring it to your consultation</li>
+                </ol>
+                <ul class="hero-trust">
+                    <li class="hero-trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Insured &amp; background-checked
+                    </li>
+                    <li class="hero-trust-item">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9Z"/></svg>
+                        Trusted by hundreds of local families
+                    </li>
+                </ul>
+            </div>
+            <!-- Decorative wave into the builder, same as the homepage hero -->
+            <svg class="divider divider-bottom divider-from-surface" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M500 80.7C358 68 0 4 0 4V0h1000v84.7c-216 23.3-358 8.6-500-4Z"/><path class="divider-mid" d="M500 65.7C358 53 0 4 0 4V0h1000v62.7c-216 23.3-358 15.6-500 3Z"/><path class="divider-front" d="M500 50.7C358 38 0 4 0 4V0h1000v40.7C784 64 642 63.3 500 50.7Z"/></svg>
+        </section>
+
+        <!-- ============================== Builder ============================== -->
+        <!-- Prices come from javascript/pricing.js (shared with the homepage estimate quiz). -->
+        <section class="section builder" aria-labelledby="builder-section-title">
+            <!-- Decorative floating sparkles -->
+            <div class="sparkles" aria-hidden="true">
+                <span class="sparkle sparkle-1"></span>
+                <span class="sparkle sparkle-2"></span>
+                <span class="sparkle sparkle-3"></span>
+                <span class="sparkle sparkle-4"></span>
+                <span class="sparkle sparkle-5"></span>
+                <span class="sparkle sparkle-6"></span>
+                <span class="sparkle sparkle-7"></span>
+            </div>
+            <header class="section-header">
+                <p class="eyebrow eyebrow-center">Your Package</p>
+                <h2 class="section-title" id="builder-section-title">Pick What You Need, <span class="text-gradient">See Your Price</span></h2>
+                <p class="section-intro">Every change updates your range instantly. No sign-up, no email needed.</p>
+            </header>
+            <div class="section-inner builder-layout">
+                <noscript><p class="builder-noscript">The package builder needs JavaScript. Call us at <a href="tel:+15550107788">(555) 010-7788</a> or use the <a href="../#estimate">estimate form</a>.</p></noscript>
+
+                <form class="builder-form" id="builder-form" action="#" data-builder>
+                    <fieldset class="builder-card">
+                        <legend class="builder-card-title"><span class="builder-step" aria-hidden="true">1</span>Type of cleaning</legend>
+                        <div class="builder-options">
+                                <label class="builder-option">
+                                    <input type="radio" name="service" value="standard" checked>
+                                    <span class="builder-option-box"><span class="builder-option-title">Standard Cleaning</span><span class="builder-option-text">Regular upkeep for a fresh home</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="service" value="deep">
+                                    <span class="builder-option-box"><span class="builder-option-title">Deep Cleaning</span><span class="builder-option-text">Top-to-bottom detail work</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="service" value="move">
+                                    <span class="builder-option-box"><span class="builder-option-title">Move-In / Move-Out</span><span class="builder-option-text">Empty-home, deposit ready</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="service" value="construction">
+                                    <span class="builder-option-box"><span class="builder-option-title">Post-Construction</span><span class="builder-option-text">Dust and debris after a remodel</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="service" value="office">
+                                    <span class="builder-option-box"><span class="builder-option-title">Office &amp; Commercial</span><span class="builder-option-text">Workspaces and storefronts</span></span>
+                                </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="builder-card">
+                        <legend class="builder-card-title"><span class="builder-step" aria-hidden="true">2</span>Size of your space</legend>
+                        <div class="builder-steppers" data-home-only>
+                            <div class="builder-stepper">
+                                <span class="builder-stepper-label" id="bedrooms-label">Bedrooms</span>
+                                <div class="builder-stepper-controls" role="group" aria-labelledby="bedrooms-label">
+                                    <button class="builder-stepper-button" type="button" data-step-for="bedrooms" data-step="-1" aria-label="Fewer bedrooms">&minus;</button>
+                                    <output class="builder-stepper-value" id="bedrooms-value" data-value-for="bedrooms" aria-live="polite">2</output>
+                                    <button class="builder-stepper-button" type="button" data-step-for="bedrooms" data-step="1" aria-label="More bedrooms">+</button>
+                                </div>
+                            </div>
+                            <div class="builder-stepper">
+                                <span class="builder-stepper-label" id="bathrooms-label">Bathrooms</span>
+                                <div class="builder-stepper-controls" role="group" aria-labelledby="bathrooms-label">
+                                    <button class="builder-stepper-button" type="button" data-step-for="bathrooms" data-step="-0.5" aria-label="Fewer bathrooms">&minus;</button>
+                                    <output class="builder-stepper-value" id="bathrooms-value" data-value-for="bathrooms" aria-live="polite">2</output>
+                                    <button class="builder-stepper-button" type="button" data-step-for="bathrooms" data-step="0.5" aria-label="More bathrooms">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <fieldset class="builder-group">
+                            <legend class="builder-group-label">Square footage</legend>
+                            <div class="builder-chips">
+                                <label class="builder-chip"><input type="radio" name="size" value="xs"><span>Under 1,000</span></label>
+                                <label class="builder-chip"><input type="radio" name="size" value="s" checked><span>1,000 &ndash; 2,000</span></label>
+                                <label class="builder-chip"><input type="radio" name="size" value="m"><span>2,000 &ndash; 3,000</span></label>
+                                <label class="builder-chip"><input type="radio" name="size" value="l"><span>3,000 &ndash; 4,000</span></label>
+                                <label class="builder-chip"><input type="radio" name="size" value="xl"><span>4,000+</span></label>
+                                <label class="builder-chip"><input type="radio" name="size" value="unsure"><span>Not sure</span></label>
+                            </div>
+                        </fieldset>
+                    </fieldset>
+
+                    <fieldset class="builder-card">
+                        <legend class="builder-card-title"><span class="builder-step" aria-hidden="true">3</span>How it looks right now</legend>
+                        <div class="builder-options">
+                                <label class="builder-option">
+                                    <input type="radio" name="condition" value="tidy">
+                                    <span class="builder-option-box"><span class="builder-option-title">Pretty tidy</span><span class="builder-option-text">Cleaned in the last few weeks</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="condition" value="livedin" checked>
+                                    <span class="builder-option-box"><span class="builder-option-title">Lived-in</span><span class="builder-option-text">Normal dust, dishes and clutter</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="condition" value="needslove">
+                                    <span class="builder-option-box"><span class="builder-option-title">Needs some love</span><span class="builder-option-text">Buildup in the kitchen and baths</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="condition" value="awhile">
+                                    <span class="builder-option-box"><span class="builder-option-title">It&rsquo;s been a while</span><span class="builder-option-text">Months since a real clean</span></span>
+                                </label>
+                        </div>
+                        <fieldset class="builder-group">
+                            <legend class="builder-group-label">Any pets?</legend>
+                            <div class="builder-chips">
+                                <label class="builder-chip"><input type="radio" name="pets" value="no" checked><span>No pets</span></label>
+                                <label class="builder-chip"><input type="radio" name="pets" value="yes"><span>Yes, pets</span></label>
+                            </div>
+                        </fieldset>
+                    </fieldset>
+
+                    <fieldset class="builder-card" data-recurring-only>
+                        <legend class="builder-card-title"><span class="builder-step" aria-hidden="true" data-step-number>4</span>How often</legend>
+                        <div class="builder-options">
+                                <label class="builder-option">
+                                    <input type="radio" name="frequency" value="once">
+                                    <span class="builder-option-box"><span class="builder-option-title">Just once</span><span class="builder-option-text" data-discount="once">A one-time clean</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="frequency" value="monthly">
+                                    <span class="builder-option-box"><span class="builder-option-title">Every 4 weeks</span><span class="builder-option-text" data-discount="monthly">Save on every visit</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="frequency" value="biweekly" checked>
+                                    <span class="builder-option-box"><span class="builder-option-title">Every 2 weeks</span><span class="builder-option-text" data-discount="biweekly">Save on every visit</span></span>
+                                </label>
+                                <label class="builder-option">
+                                    <input type="radio" name="frequency" value="weekly">
+                                    <span class="builder-option-box"><span class="builder-option-title">Weekly</span><span class="builder-option-text" data-discount="weekly">Our biggest savings</span></span>
+                                </label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="builder-card" data-home-only>
+                        <legend class="builder-card-title"><span class="builder-step" aria-hidden="true" data-step-number>5</span>Add extras <span class="builder-optional">(optional)</span></legend>
+                        <div class="builder-chips builder-chips-wide">
+                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="oven"><span>Inside the oven<small data-extra-price="oven"></small></span></label>
+                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="fridge"><span>Inside the fridge<small data-extra-price="fridge"></small></span></label>
+                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="cabinets"><span>Inside cabinets<small data-extra-price="cabinets"></small></span></label>
+                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="windows"><span>Interior windows<small data-extra-price="windows"></small></span></label>
+                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="baseboards"><span>Baseboards<small data-extra-price="baseboards"></small></span></label>
+                                <label class="builder-chip builder-chip-check"><input type="checkbox" name="extras" value="laundry"><span>Laundry &amp; folding<small data-extra-price="laundry"></small></span></label>
+                        </div>
+                    </fieldset>
+                </form>
+
+                <aside class="builder-summary" id="builder-summary" aria-labelledby="builder-summary-title">
+                    <div class="builder-summary-card" data-lenis-prevent>
+                        <h2 class="builder-summary-title" id="builder-summary-title">Your Estimate</h2>
+                        <div class="builder-price-box">
+                            <p class="builder-price-label" data-price-label>Estimated price per visit</p>
+                            <p class="builder-price" data-price aria-live="polite" aria-atomic="true">&mdash;</p>
+                            <p class="builder-price-note" data-price-note></p>
+                        </div>
+
+                        <h3 class="builder-lines-title">Price breakdown</h3>
+                        <ul class="builder-lines" data-lines></ul>
+
+                        <div class="form-field builder-name">
+                            <label class="form-label" for="builder-name">Name on your estimate <span class="builder-optional">(optional)</span></label>
+                            <input class="form-input" id="builder-name" name="estimate-name" type="text" autocomplete="name">
+                        </div>
+
+                        <div class="builder-actions">
+                            <button class="button button-block" type="button" data-download>
+                                Download My Estimate (PDF)
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <a class="button button-outline button-block" href="../#estimate" data-book>
+                                Book My Free Consultation
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 6 6-6 6M12 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </a>
+                        </div>
+                        <p class="builder-download-status" data-download-status aria-live="polite"></p>
+                        <p class="builder-fine">This is a preliminary range based on your answers. Your final price is confirmed at your consultation, after we see your space.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+    </main>
+
+    <!-- Phones: slim price bar while the estimate card is off screen -->
+    <div class="builder-bar" data-builder-bar>
+        <p class="builder-bar-price"><span class="builder-bar-label">Your estimate</span> <strong data-bar-price>&mdash;</strong></p>
+        <a class="builder-bar-link" href="#builder-summary">See Breakdown</a>
+    </div>
+
+    <!-- ============================== Footer ============================== -->
+    <footer class="site-footer has-divider">
+            <svg class="divider divider-top divider-from-surface" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="divider-back" d="M500 80.7C358 68 0 4 0 4V0h1000v84.7c-216 23.3-358 8.6-500-4Z"/><path class="divider-mid" d="M500 65.7C358 53 0 4 0 4V0h1000v62.7c-216 23.3-358 15.6-500 3Z"/><path class="divider-front" d="M500 50.7C358 38 0 4 0 4V0h1000v40.7C784 64 642 63.3 500 50.7Z"/></svg>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <p class="footer-logo">
+                    <svg class="logo-mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <circle cx="24" cy="24" r="23" fill="url(#logo-gradient-footer)"/>
+                        <path d="M24 11c3.5 4 5.5 7.5 5.5 11a5.5 5.5 0 0 1-11 0c0-3.5 2-7 5.5-11Z" fill="#ffffff"/>
+                        <path d="M14 30c2.5 4.5 6 7 10 7s7.5-2.5 10-7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="m35 12 1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z" fill="#ffffff"/>
+                        <defs>
+                            <linearGradient id="logo-gradient-footer" x1="0" y1="0" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#1d5fd1"/>
+                                <stop offset="1" stop-color="#3aa0ff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <span class="logo-text">Bright Haven<small>Cleaning Services</small></span>
+                </p>
+                <p class="footer-text">Professional home and office cleaning across Houston and the surrounding cities, with trained, trusted cleaners and plans built around your budget.</p>
+            </div>
+
+            <nav class="footer-nav" aria-label="Footer">
+                <h2 class="footer-title">Explore</h2>
+                <ul class="footer-list">
+                    <li><a href="../#services">Services</a></li>
+                    <li><a href="../#results">Gallery</a></li>
+                    <li><a href="../#about">About</a></li>
+                    <li><a href="../#reviews">Reviews</a></li>
+                    <li><a href="../#faq">FAQ</a></li>
+                    <li><a href="../#estimate">Instant Estimate</a></li>
+                </ul>
+            </nav>
+
+            <div class="footer-contact">
+                <h2 class="footer-title">Get in Touch</h2>
+                <ul class="footer-list">
+                    <li><a href="tel:+15550107788">(555) 010-7788</a></li>
+                    <li><a href="mailto:hello@brighthavencleaning.com">hello@brighthavencleaning.com</a></li>
+                    <li>Mon &ndash; Sat: 8:00 am &ndash; 6:00 pm</li>
+                    <li>Houston, TX &amp; surrounding areas</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span data-year>2026</span> Bright Haven Cleaning. All rights reserved.</p>
+            <p>Website by <a href="https://migsflow.com/" target="_blank" rel="noopener">MigsFlow</a></p>
+        </div>
+    </footer>
+
+    <a class="back-to-top" href="#top">
+        <span class="visually-hidden">Back to top</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M10 16V4m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+</body>
+</html>

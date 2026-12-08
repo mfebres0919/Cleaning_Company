@@ -89,39 +89,13 @@
     play();
 })();
 
-// Service cards: on touch screens, a tap shows the same state as hovering on desktop
-(function () {
-    const cards = document.querySelectorAll(".service-card");
-    const touchQuery = window.matchMedia("(hover: none)");
-
-    if (!cards.length) return;
-
-    function clearActive(except) {
-        cards.forEach(function (card) {
-            if (card !== except) card.classList.remove("is-active");
-        });
-    }
-
-    cards.forEach(function (card) {
-        card.addEventListener("click", function () {
-            if (!touchQuery.matches) return;
-            clearActive(card);
-            card.classList.toggle("is-active");
-        });
-    });
-
-    document.addEventListener("click", function (event) {
-        if (!event.target.closest(".service-card")) clearActive();
-    });
-})();
-
 // Before & after gallery: drag-to-compare slider, category tabs, prev / next
 (function () {
     const gallery = document.querySelector(".gallery");
     if (!gallery) return;
 
     const items = Array.from(gallery.querySelectorAll(".ba-item"));
-    const tabs = gallery.querySelectorAll(".gallery-tab");
+    const tabs = gallery.querySelectorAll(".pill-tab");
     const prevButton = gallery.querySelector("[data-gallery-prev]");
     const nextButton = gallery.querySelector("[data-gallery-next]");
     const currentLabel = gallery.querySelector("[data-gallery-current]");
@@ -182,4 +156,259 @@
     });
 
     show(0);
+})();
+
+// Contact form: field checks and a thank-you message (not connected to a form service yet)
+(function () {
+    const form = document.querySelector("#contact-form");
+    if (!form) return;
+
+    const errorBox = form.querySelector("#contact-error");
+    const success = document.querySelector("[data-contact-success]");
+
+    function clearError() {
+        errorBox.textContent = "";
+        form.querySelectorAll('[aria-invalid="true"]').forEach(function (field) {
+            field.removeAttribute("aria-invalid");
+            field.removeAttribute("aria-describedby");
+        });
+    }
+
+    form.addEventListener("input", function (event) {
+        if (event.target.getAttribute("aria-invalid")) clearError();
+    });
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        clearError();
+
+        const invalid = Array.from(form.querySelectorAll("[required]")).find(function (field) {
+            return !field.checkValidity();
+        });
+        if (invalid) {
+            errorBox.textContent = invalid.dataset.error;
+            invalid.setAttribute("aria-invalid", "true");
+            invalid.setAttribute("aria-describedby", "contact-error");
+            invalid.focus();
+            return;
+        }
+        if (form.elements["company-website"].value) return; // bot
+
+        // TODO: send to the form service once it's connected.
+        form.hidden = true;
+        success.hidden = false;
+        success.querySelector(".contact-success-title").focus();
+    });
+})();
+
+// Reviews wall: copies each lane so the drift loops seamlessly, plus a pause button (WCAG 2.2.2)
+(function () {
+    const wall = document.querySelector("[data-reviews-wall]");
+    if (!wall) return;
+
+    const pauseButton = wall.querySelector("[data-reviews-pause]");
+    const pauseLabel = wall.querySelector("[data-reviews-pause-label]");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    // No motion: lanes stay still (and scroll sideways by hand on phones)
+    if (reducedMotion.matches) {
+        wall.querySelectorAll(".reviews-lane").forEach(function (lane, index) {
+            lane.setAttribute("tabindex", "0");
+            lane.setAttribute("role", "region");
+            lane.setAttribute("aria-label", "Reviews, group " + (index + 1));
+        });
+        return;
+    }
+
+    wall.querySelectorAll("[data-reviews-track]").forEach(function (track) {
+        Array.from(track.children).forEach(function (card) {
+            const copy = card.cloneNode(true);
+            copy.setAttribute("aria-hidden", "true");
+            copy.inert = true;
+            track.append(copy);
+        });
+    });
+
+    wall.classList.add("is-animated");
+    pauseButton.hidden = false;
+
+    pauseButton.addEventListener("click", function () {
+        const paused = pauseButton.getAttribute("aria-pressed") !== "true";
+        pauseButton.setAttribute("aria-pressed", String(paused));
+        pauseLabel.textContent = paused ? "Play reviews" : "Pause reviews";
+        wall.classList.toggle("is-paused", paused);
+    });
+})();
+
+// FAQ: answers slide open and closed instead of snapping (instant with reduced motion)
+(function () {
+    const items = document.querySelectorAll(".faq-item");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    items.forEach(function (item) {
+        const summary = item.querySelector(".faq-question");
+        const answer = item.querySelector(".faq-answer");
+        let animation = null;
+
+        item.classList.toggle("is-open", item.open);
+
+        // Keeps the chevron in sync when the browser opens an item itself (find in page, reduced motion)
+        item.addEventListener("toggle", function () {
+            if (!animation) item.classList.toggle("is-open", item.open);
+        });
+
+        summary.addEventListener("click", function (event) {
+            if (reducedMotion.matches) return;
+            event.preventDefault();
+
+            const opening = !item.classList.contains("is-open");
+            // If it's mid-animation, start from wherever it is right now
+            const startHeight = animation ? answer.getBoundingClientRect().height : (opening ? 0 : answer.offsetHeight);
+            if (animation) animation.cancel();
+
+            item.classList.toggle("is-open", opening);
+            if (opening) item.open = true;
+            const endHeight = opening ? answer.scrollHeight : 0;
+
+            animation = answer.animate([
+                { height: startHeight + "px", opacity: opening ? 0 : 1 },
+                { height: endHeight + "px", opacity: opening ? 1 : 0 }
+            ], { duration: 420, easing: "cubic-bezier(0.65, 0, 0.35, 1)" });
+
+            animation.onfinish = function () {
+                animation = null;
+                if (!opening) item.open = false;
+            };
+        });
+    });
+})();
+
+// Services tabs: pick a service, its card shows. Arrow keys move between tabs (WAI-ARIA tabs pattern).
+(function () {
+    const list = document.querySelector("[data-services-tablist]");
+    if (!list) return;
+
+    const container = list.closest(".services-tabs");
+    const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map(function (tab) {
+        return document.getElementById(tab.getAttribute("aria-controls"));
+    });
+    const wide = window.matchMedia("(min-width: 64rem)");
+
+    function select(index, moveFocus) {
+        tabs.forEach(function (tab, i) {
+            const isActive = i === index;
+            tab.classList.toggle("is-active", isActive);
+            tab.setAttribute("aria-selected", String(isActive));
+            tab.tabIndex = isActive ? 0 : -1;
+            panels[i].hidden = !isActive;
+        });
+        if (moveFocus) tabs[index].focus();
+        // Phones: keep the chosen pill in view inside the swipeable row
+        if (!wide.matches) {
+            const tab = tabs[index];
+            list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - 16, behavior: "smooth" });
+        }
+    }
+
+    function setOrientation() {
+        list.setAttribute("aria-orientation", wide.matches ? "vertical" : "horizontal");
+    }
+
+    tabs.forEach(function (tab, index) {
+        tab.addEventListener("click", function () {
+            select(index, false);
+        });
+    });
+
+    list.addEventListener("keydown", function (event) {
+        const current = tabs.indexOf(document.activeElement);
+        if (current === -1) return;
+        let next = null;
+        if (event.key === "ArrowRight" || event.key === "ArrowDown") next = (current + 1) % tabs.length;
+        if (event.key === "ArrowLeft" || event.key === "ArrowUp") next = (current - 1 + tabs.length) % tabs.length;
+        if (event.key === "Home") next = 0;
+        if (event.key === "End") next = tabs.length - 1;
+        if (next === null) return;
+        event.preventDefault();
+        select(next, true);
+    });
+
+    wide.addEventListener("change", setOrientation);
+    setOrientation();
+
+    list.hidden = false;
+    container.classList.add("is-enhanced");
+    tabs.forEach(function (tab, i) {
+        panels[i].hidden = !tab.classList.contains("is-active");
+    });
+})();
+
+// Service area map: the Google Map is a heavy embed, so it loads only when the visitor scrolls near it
+(function () {
+    const map = document.querySelector("[data-map-src]");
+    if (!map) return;
+
+    function load() {
+        const frame = document.createElement("iframe");
+        frame.src = map.dataset.mapSrc;
+        frame.title = "Map of Houston, Texas, the Bright Haven Cleaning service area";
+        frame.loading = "lazy";
+        frame.referrerPolicy = "no-referrer-when-downgrade";
+        frame.addEventListener("load", function () {
+            map.classList.add("is-loaded");
+        });
+        map.prepend(frame);
+    }
+
+    if (!("IntersectionObserver" in window)) {
+        load();
+        return;
+    }
+
+    const observer = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+            observer.disconnect();
+            load();
+        }
+    }, { rootMargin: "400px 0px" });
+    observer.observe(map);
+})();
+
+// FAQ topic filters: show only the questions in the chosen topic
+(function () {
+    const filters = document.querySelector("[data-faq-filters]");
+    if (!filters) return;
+
+    const buttons = filters.querySelectorAll(".pill-tab");
+    const items = document.querySelectorAll(".faq-item[data-category]");
+    const status = document.querySelector("[data-faq-status]");
+
+    buttons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const filter = button.dataset.filter;
+            buttons.forEach(function (other) {
+                const isActive = other === button;
+                other.classList.toggle("is-active", isActive);
+                other.setAttribute("aria-pressed", String(isActive));
+            });
+
+            let shown = 0;
+            items.forEach(function (item) {
+                const match = filter === "all" || item.dataset.category === filter;
+                item.hidden = !match;
+                item.classList.remove("is-filtered-in");
+                if (match) {
+                    shown += 1;
+                    void item.offsetWidth; // restart the fade-in
+                    item.classList.add("is-filtered-in");
+                }
+            });
+
+            status.textContent = "Showing " + shown + " question" + (shown === 1 ? "" : "s") +
+                (filter === "all" ? "" : " about " + button.textContent.trim());
+        });
+    });
+
+    filters.hidden = false;
 })();

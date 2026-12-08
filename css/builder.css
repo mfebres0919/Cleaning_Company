@@ -1,0 +1,680 @@
+/* ==========================================================================
+   Package builder page (build-your-clean/)
+   ========================================================================== */
+
+/* ---------- Intro: photo + overlay like the homepage hero ---------- */
+.builder-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.builder-hero-photo,
+.builder-hero-photo img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+}
+
+.builder-hero-photo img {
+    object-fit: cover;
+}
+
+/* Same diagonal overlay as the homepage hero */
+.builder-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        linear-gradient(120deg,
+            rgba(11, 20, 38, 0.82) 0%,
+            rgba(11, 20, 38, 0.62) 45%,
+            rgba(11, 20, 38, 0.3) 80%,
+            rgba(11, 20, 38, 0.15) 100%),
+        linear-gradient(120deg,
+            rgba(29, 95, 209, 0.55) 0%,
+            rgba(58, 160, 255, 0.3) 50%,
+            rgba(58, 160, 255, 0) 85%);
+}
+
+.builder-hero-inner {
+    display: grid;
+    gap: 1.25rem;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: clamp(2.5rem, 6vw, 5rem) var(--gutter) calc(clamp(3rem, 7vw, 5rem) + var(--divider-height));
+}
+
+.breadcrumb ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.5rem;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.breadcrumb li + li::before {
+    content: "/";
+    margin-right: 0.5rem;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.breadcrumb a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.breadcrumb a:hover {
+    color: var(--color-white);
+}
+
+.builder-title {
+    max-width: 40rem;
+    font-size: clamp(2.375rem, 6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+}
+
+.builder-title-accent {
+    display: block;
+    padding-bottom: 0.08em;
+    background-image: linear-gradient(110deg, #8fd3ff 0%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.builder-intro {
+    max-width: 36rem;
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.builder-how {
+    display: flex;
+    max-width: 44rem;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding: 0;
+    margin: 0.5rem 0 0;
+    list-style: none;
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.builder-how li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.builder-how span {
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.14);
+    font-size: 0.8125rem;
+}
+
+/* ---------- Layout ---------- */
+.builder {
+    position: relative;
+    isolation: isolate;
+    /* clip (not hidden) trims the sparkles without breaking the sticky estimate card */
+    overflow: hidden;
+    overflow: clip;
+    background-color: var(--color-surface);
+}
+
+.builder .section-header {
+    padding: 0 var(--gutter);
+}
+
+.builder .section-header .eyebrow {
+    color: var(--color-primary);
+}
+
+.builder-layout {
+    display: grid;
+    gap: 2rem;
+}
+
+.builder-noscript {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+}
+
+.builder-form {
+    display: grid;
+    gap: 1.25rem;
+}
+
+/* ---------- Option cards ---------- */
+.builder-card {
+    min-width: 0;
+    margin: 0;
+    padding: 1.5rem 1.25rem;
+    border: 1px solid rgba(29, 95, 209, 0.1);
+    border-radius: calc(var(--radius) * 2.5);
+    background-color: var(--color-white);
+    box-shadow: 0 2rem 3.5rem -2.25rem rgba(11, 42, 111, 0.4);
+}
+
+.builder-card-title {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-dark);
+}
+
+.builder-step {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--gradient-brand);
+    color: var(--color-white);
+    font-size: 0.875rem;
+}
+
+.builder-optional {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+}
+
+.builder-group {
+    min-width: 0;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.builder-group-label {
+    margin-bottom: 0.625rem;
+    padding: 0;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+/* Big option tiles (radio buttons) */
+.builder-options {
+    display: grid;
+    gap: 0.625rem;
+}
+
+.builder-option,
+.builder-chip {
+    position: relative;
+    display: grid;
+}
+
+.builder-option input,
+.builder-chip input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.builder-option-box {
+    position: relative;
+    display: grid;
+    gap: 0.125rem;
+    padding: 0.875rem 1rem 0.875rem 2.875rem;
+    border: 1.5px solid var(--color-input-border);
+    border-radius: var(--radius);
+    background-color: var(--color-white);
+    pointer-events: none;
+    transition: border-color 250ms ease, background-color 250ms ease, box-shadow 250ms ease;
+}
+
+.builder-option-box::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--color-input-border);
+    border-radius: 50%;
+    transition: border-color 250ms ease, box-shadow 250ms ease;
+}
+
+.builder-option-title {
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.builder-option-text {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.builder-option:hover .builder-option-box,
+.builder-chip:hover span {
+    border-color: var(--color-primary);
+}
+
+.builder-option input:checked + .builder-option-box {
+    border-color: var(--color-primary);
+    background-color: #eaf3fe;
+    box-shadow: 0 0.75rem 1.5rem -1rem rgba(29, 95, 209, 0.6);
+}
+
+.builder-option input:checked + .builder-option-box::before {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 4px var(--color-white), inset 0 0 0 10px var(--color-primary);
+}
+
+.builder-option input:focus-visible + .builder-option-box,
+.builder-chip input:focus-visible + span {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+/* Chips (square footage, pets, extras) */
+.builder-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.builder-chips-wide {
+    display: grid;
+    grid-template-columns: 1fr;
+}
+
+.builder-chip span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1.5px solid var(--color-input-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-white);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    pointer-events: none;
+    transition: border-color 250ms ease, background-color 250ms ease, color 250ms ease;
+}
+
+.builder-chips-wide .builder-chip span {
+    justify-content: space-between;
+    border-radius: var(--radius);
+}
+
+.builder-chip small {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.builder-chip input:checked + span {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.builder-chip input:checked + span small {
+    color: var(--color-white);
+}
+
+.builder-chip-check span::before {
+    content: "+";
+    margin-right: auto;
+    font-weight: 800;
+    order: -1;
+}
+
+.builder-chip-check input:checked + span::before {
+    content: "\2713";
+}
+
+.builder-chips-wide .builder-chip-check span {
+    justify-content: flex-start;
+}
+
+.builder-chips-wide .builder-chip small {
+    margin-left: auto;
+}
+
+.builder-chip-check span::before {
+    margin-right: 0;
+}
+
+/* Steppers (bedrooms, bathrooms) */
+.builder-steppers {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.builder-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.625rem 0.625rem 0.625rem 1rem;
+    border: 1.5px solid var(--color-input-border);
+    border-radius: var(--radius);
+}
+
+.builder-stepper-label {
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.builder-stepper-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.builder-stepper-button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: #eaf3fe;
+    color: var(--color-primary);
+    font-size: 1.375rem;
+    font-weight: 800;
+    line-height: 1;
+    transition: background-color 250ms ease, color 250ms ease, transform 200ms ease;
+}
+
+.builder-stepper-button:hover:not(:disabled) {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    transform: translateY(-2px);
+}
+
+.builder-stepper-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.builder-stepper-value {
+    min-width: 3.75rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--color-dark);
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Summary card ---------- */
+.builder-summary {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+}
+
+.builder-summary-card {
+    position: relative;
+    padding: 1.75rem 1.5rem;
+    border: 1px solid rgba(29, 95, 209, 0.14);
+    border-radius: calc(var(--radius) * 2.5);
+    background-color: var(--color-white);
+    box-shadow: 0 2rem 3.5rem -2rem rgba(11, 42, 111, 0.45);
+}
+
+.builder-summary-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 1.5rem;
+    right: 1.5rem;
+    height: 4px;
+    border-radius: 0 0 4px 4px;
+    background: var(--gradient-brand);
+}
+
+.builder-summary-title {
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--color-dark);
+}
+
+.builder-price-box {
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--gradient-brand);
+    color: var(--color-white);
+}
+
+.builder-price-label {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.builder-price {
+    margin-top: 0.25rem;
+    font-size: clamp(2rem, 6vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.builder-price-note {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.builder-lines-title {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+}
+
+.builder-lines li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+    color: var(--color-text-muted);
+}
+
+.builder-lines li span:last-child {
+    font-weight: 700;
+    color: var(--color-dark);
+    white-space: nowrap;
+}
+
+.builder-lines li.is-saving span:last-child {
+    color: #137a43;
+}
+
+.builder-lines li.is-total {
+    border-bottom: 0;
+    font-weight: 800;
+    color: var(--color-dark);
+}
+
+.builder-name {
+    margin-top: 1.5rem;
+}
+
+.builder-name .form-input {
+    border-color: var(--color-input-border);
+}
+
+.builder-name .form-input:focus {
+    border-color: var(--color-primary);
+}
+
+.builder-actions {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+.builder-actions .button {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    font-size: 0.875rem;
+}
+
+.builder-download-status {
+    margin-top: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.builder-download-status:empty {
+    display: none;
+}
+
+.builder-fine {
+    margin-top: 1rem;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+}
+
+/* ---------- Phone price bar ---------- */
+.builder-bar {
+    position: fixed;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    z-index: 45;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-dark);
+    color: var(--color-white);
+    box-shadow: 0 1rem 2rem -0.5rem rgba(11, 20, 38, 0.5);
+    visibility: hidden;
+    transform: translateY(150%);
+    transition: transform 350ms var(--ease-smooth), visibility 350ms;
+}
+
+.builder-bar.is-visible {
+    visibility: visible;
+    transform: none;
+}
+
+.builder-bar-price {
+    display: grid;
+    line-height: 1.2;
+}
+
+.builder-bar-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.builder-bar-price strong {
+    font-size: 1.0625rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.builder-bar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: var(--radius-pill);
+    background: var(--gradient-brand);
+    font-size: 0.875rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.builder-bar :focus-visible {
+    outline-color: var(--color-accent);
+}
+
+/* ---------- Larger screens ---------- */
+@media (min-width: 40rem) {
+    .builder-card {
+        padding: 2rem;
+    }
+
+    .builder-options,
+    .builder-steppers,
+    .builder-chips-wide {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (min-width: 64rem) {
+    .builder-layout {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        gap: clamp(2rem, 4vw, 3.5rem);
+        align-items: start;
+    }
+
+    /* The estimate stays in view while the options scroll */
+    .builder-summary {
+        position: sticky;
+        top: calc(5.5rem + 1.5rem);
+    }
+
+    /* Never taller than the screen, so its buttons are always reachable while it sticks */
+    .builder-summary-card {
+        max-height: calc(100vh - 5.5rem - 3rem);
+        max-height: calc(100dvh - 5.5rem - 3rem);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+    }
+
+    .builder-summary-card {
+        padding: 2rem;
+    }
+
+    .builder-bar {
+        display: none;
+    }
+}
+
+/* Wave tints need more strength over the photo, same as the homepage hero */
+.builder-hero .divider-back {
+    opacity: 0.45;
+}
+
+.builder-hero .divider-mid {
+    opacity: 0.35;
+}
