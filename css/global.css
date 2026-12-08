@@ -496,6 +496,7 @@ button {
     letter-spacing: 0.02em;
 }
 
+/* Phone menu button: navy rounded square with three short white lines */
 .nav-toggle {
     display: flex;
     flex-direction: column;
@@ -503,14 +504,22 @@ button {
     gap: 5px;
     width: 2.75rem;
     height: 2.75rem;
-    padding: 0.625rem;
-    border-radius: var(--radius);
+    padding: 0 0.75rem;
+    border-radius: 0.625rem;
+    background-color: var(--color-navy);
+    box-shadow: 0 0.5rem 1rem -0.5rem rgba(11, 42, 111, 0.6);
+    transition: background-color 250ms ease, transform 250ms ease;
+}
+
+.nav-toggle:hover,
+.nav-toggle[aria-expanded="true"] {
+    background-color: var(--color-primary);
 }
 
 .nav-toggle-bar {
     height: 2px;
     border-radius: 2px;
-    background-color: var(--color-dark);
+    background-color: var(--color-white);
     transition: transform 250ms ease, opacity 250ms ease;
 }
 
