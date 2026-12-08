@@ -337,6 +337,47 @@
     wide.addEventListener("change", setOrientation);
     setOrientation();
 
+    // Phones: previous / next buttons around the swipeable pill row (hidden on desktop by CSS)
+    const nav = document.createElement("div");
+    nav.className = "services-tabs-nav";
+    list.before(nav);
+    function arrow(direction) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "scroll-arrow services-tabs-arrow";
+        button.setAttribute("aria-label", direction < 0 ? "Previous service" : "Next service");
+        button.innerHTML = direction < 0
+            ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        button.addEventListener("click", function () {
+            const current = tabs.findIndex(function (tab) {
+                return tab.classList.contains("is-active");
+            });
+            const next = current + direction;
+            if (next >= 0 && next < tabs.length) select(next, false);
+        });
+        return button;
+    }
+    const prevArrow = arrow(-1);
+    const nextArrow = arrow(1);
+    nav.append(prevArrow, list, nextArrow);
+    function updateArrows() {
+        const current = tabs.findIndex(function (tab) {
+            return tab.classList.contains("is-active");
+        });
+        prevArrow.disabled = current <= 0;
+        nextArrow.disabled = current >= tabs.length - 1;
+    }
+    tabs.forEach(function (tab) {
+        tab.addEventListener("click", updateArrows);
+    });
+    list.addEventListener("keydown", function () {
+        window.requestAnimationFrame(updateArrows);
+    });
+    prevArrow.addEventListener("click", updateArrows);
+    nextArrow.addEventListener("click", updateArrows);
+    updateArrows();
+
     list.hidden = false;
     container.classList.add("is-enhanced");
     tabs.forEach(function (tab, i) {
@@ -380,7 +421,7 @@
     const filters = document.querySelector("[data-faq-filters]");
     if (!filters) return;
 
-    const buttons = filters.querySelectorAll(".pill-tab");
+    const buttons = filters.querySelectorAll(".filter-pill");
     const items = document.querySelectorAll(".faq-item[data-category]");
     const status = document.querySelector("[data-faq-status]");
 
@@ -406,11 +447,12 @@
             });
 
             status.textContent = "Showing " + shown + " question" + (shown === 1 ? "" : "s") +
-                (filter === "all" ? "" : " about " + button.textContent.trim());
+                (filter === "all" ? "" : " about " + button.dataset.label);
         });
     });
 
     filters.hidden = false;
+    // The bar itself (previous / next buttons, fades, arrow keys) is set up by global.js
 })();
 
 // Openings teaser (end of Services): the next three open slots from openings-data.js

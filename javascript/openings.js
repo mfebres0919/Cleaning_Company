@@ -36,33 +36,30 @@
         };
     }));
 
-    const track = document.createElement("div");
-    track.className = "openings-filters-track";
-
     filterItems.forEach(function (item) {
         if (item.divider) {
             const line = document.createElement("span");
-            line.className = "openings-filters-divider";
+            line.className = "filter-bar-divider";
             line.setAttribute("aria-hidden", "true");
-            track.append(line);
+            filters.append(line);
             return;
         }
         const button = document.createElement("button");
         const isFirst = item.key === "all";
         button.type = "button";
-        button.className = "openings-filter" + (isFirst ? " is-active" : "");
+        button.className = "filter-pill" + (isFirst ? " is-active" : "");
         button.dataset.filter = item.key;
         button.setAttribute("aria-pressed", String(isFirst));
         if (item.badge) {
             const badge = document.createElement("span");
-            badge.className = "openings-filter-badge";
+            badge.className = "filter-pill-badge";
             badge.setAttribute("aria-hidden", "true");
             badge.textContent = item.badge;
             button.append(badge);
         }
         button.append(document.createTextNode(item.label));
         const count = document.createElement("span");
-        count.className = "openings-filter-count";
+        count.className = "filter-pill-count";
         count.textContent = item.count;
         const countText = document.createElement("span");
         countText.className = "visually-hidden";
@@ -72,29 +69,20 @@
 
         button.addEventListener("click", function () {
             filter = item.key;
-            track.querySelectorAll(".openings-filter").forEach(function (other) {
+            filters.querySelectorAll(".filter-pill").forEach(function (other) {
                 const isActive = other === button;
                 other.classList.toggle("is-active", isActive);
                 other.setAttribute("aria-pressed", String(isActive));
             });
-            // Keep the chosen pill fully in view inside the scrolling row
-            track.scrollTo({ left: button.offsetLeft - track.clientWidth / 2 + button.offsetWidth / 2, behavior: "smooth" });
             render();
         });
-        track.append(button);
+        filters.append(button);
     });
-    filters.append(track);
-    filters.hidden = false;
 
-    // Fade whichever edge has more pills hidden past it
-    function updateEdges() {
-        const max = track.scrollWidth - track.clientWidth;
-        filters.classList.toggle("fade-start", track.scrollLeft > 4);
-        filters.classList.toggle("fade-end", track.scrollLeft < max - 4);
-    }
-    track.addEventListener("scroll", updateEdges, { passive: true });
-    window.addEventListener("resize", updateEdges);
-    updateEdges();
+    // Shared bar: previous / next buttons, edge fades, arrow keys (global.js)
+    filters.dataset.filterBar = "location";
+    filters.hidden = false;
+    window.BHFilterBar(filters);
 
     function matches(opening) {
         if (filter === "all") return true;

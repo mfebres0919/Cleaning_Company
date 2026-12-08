@@ -205,3 +205,139 @@
     });
     sync();
 })();
+
+// Scroll arrows: previous / next buttons under any row marked [data-scroll-arrows] that
+// actually scrolls sideways (e.g. review rows on phones with reduced motion). Hidden otherwise.
+(function () {
+    const rows = document.querySelectorAll("[data-scroll-arrows]");
+    if (!rows.length) return;
+
+    rows.forEach(function (row) {
+        const name = row.dataset.scrollArrows || "items";
+        const controls = document.createElement("div");
+        controls.className = "scroll-arrows";
+        controls.hidden = true;
+
+        function make(direction) {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "scroll-arrow";
+            button.setAttribute("aria-label", (direction < 0 ? "Scroll back through " : "Scroll forward through ") + name);
+            button.innerHTML = direction < 0
+                ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+            button.addEventListener("click", function () {
+                row.scrollBy({ left: direction * row.clientWidth * 0.85, behavior: "smooth" });
+            });
+            return button;
+        }
+
+        const prev = make(-1);
+        const next = make(1);
+        controls.append(prev, next);
+        row.after(controls);
+
+        function update() {
+            const overflowX = getComputedStyle(row).overflowX;
+            const scrolls = (overflowX === "auto" || overflowX === "scroll") && row.scrollWidth > row.clientWidth + 4;
+            controls.hidden = !scrolls;
+            prev.disabled = row.scrollLeft <= 4;
+            next.disabled = row.scrollLeft >= row.scrollWidth - row.clientWidth - 4;
+        }
+
+        row.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        // After every page script has run (e.g. the reviews drift switches lanes to overflow: hidden)
+        window.addEventListener("load", update);
+        window.setTimeout(update, 0);
+    });
+})();
+
+// Filter bar: one horizontal row of pills (.filter-pill buttons) with previous / next buttons,
+// edge fades and left / right arrow keys. The page's own script decides what selecting a pill does
+// (it toggles .is-active and aria-pressed). Static bars use [data-filter-bar="topic"]; bars built
+// by a script call window.BHFilterBar(element) after adding their pills.
+window.BHFilterBar = function (bar) {
+    if (!bar || bar.dataset.filterBarReady) return;
+    bar.dataset.filterBarReady = "true";
+
+    const name = bar.dataset.filterBar || "filter";
+    const pills = Array.from(bar.querySelectorAll(".filter-pill"));
+    const track = document.createElement("div");
+    track.className = "filter-bar-track";
+    while (bar.firstChild) track.append(bar.firstChild);
+
+    function arrow(direction) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "filter-bar-arrow";
+        button.setAttribute("aria-label", (direction < 0 ? "Previous " : "Next ") + name);
+        button.innerHTML = direction < 0
+            ? '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 6-6 6 6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 6 6 6-6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        button.addEventListener("click", function () {
+            step(direction, false);
+        });
+        return button;
+    }
+
+    const prev = arrow(-1);
+    const next = arrow(1);
+    bar.append(prev, track, next);
+
+    function activeIndex() {
+        return pills.findIndex(function (pill) {
+            return pill.classList.contains("is-active");
+        });
+    }
+
+    function step(direction, moveFocus) {
+        const pill = pills[activeIndex() + direction];
+        if (!pill) return;
+        pill.click();
+        if (moveFocus) pill.focus();
+    }
+
+    function updateArrows() {
+        const index = activeIndex();
+        prev.disabled = index <= 0;
+        next.disabled = index >= pills.length - 1;
+    }
+
+    // Fade whichever edge has more pills hidden past it
+    function updateEdges() {
+        const max = track.scrollWidth - track.clientWidth;
+        bar.classList.toggle("fade-start", track.scrollLeft > 4);
+        bar.classList.toggle("fade-end", track.scrollLeft < max - 4);
+    }
+
+    pills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+            window.requestAnimationFrame(function () {
+                updateArrows();
+                // Keep the chosen pill in view inside the scrolling row
+                track.scrollTo({
+                    left: pill.offsetLeft - track.offsetLeft - track.clientWidth / 2 + pill.offsetWidth / 2,
+                    behavior: "smooth"
+                });
+            });
+        });
+    });
+
+    track.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+            event.preventDefault();
+            step(event.key === "ArrowRight" ? 1 : -1, true);
+        }
+    });
+    track.addEventListener("scroll", updateEdges, { passive: true });
+    window.addEventListener("resize", updateEdges);
+    window.addEventListener("load", updateEdges);
+
+    updateArrows();
+    window.requestAnimationFrame(updateEdges);
+};
+
+document.querySelectorAll("[data-filter-bar]").forEach(function (bar) {
+    window.BHFilterBar(bar);
+});

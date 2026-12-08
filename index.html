@@ -923,7 +923,7 @@
                 <!-- Two lanes of cards that drift in opposite directions (vertical on wide screens, sideways on phones).
                      javascript/script.js copies each lane so the loop is seamless; the copies are hidden from screen readers. -->
                 <div class="reviews-wall" data-reviews-wall>
-                    <div class="reviews-lane">
+                    <div class="reviews-lane" data-scroll-arrows="reviews">
                         <ul class="reviews-track" data-reviews-track>
                             <li class="review-card">
                                 <figure>
@@ -971,7 +971,7 @@
                             </li>
                         </ul>
                     </div>
-                    <div class="reviews-lane reviews-lane-reverse">
+                    <div class="reviews-lane reviews-lane-reverse" data-scroll-arrows="more reviews">
                         <ul class="reviews-track" data-reviews-track>
                             <li class="review-card">
                                 <figure>
@@ -1038,12 +1038,13 @@
                     <h2 class="faq-title" id="faq-title">Asked before <span class="faq-title-muted">the first clean.</span></h2>
 
                     <!-- Topic filters (javascript/script.js). Hidden without JavaScript, when every question shows. -->
-                    <div class="pill-tabs faq-filters" role="group" aria-label="Filter questions by topic" data-faq-filters hidden>
-                        <button class="pill-tab is-active" type="button" data-filter="all" aria-pressed="true">All</button>
-                        <button class="pill-tab" type="button" data-filter="pricing" aria-pressed="false">Pricing &amp; Booking</button>
-                        <button class="pill-tab" type="button" data-filter="cleaning" aria-pressed="false">Your Cleaning</button>
-                        <button class="pill-tab" type="button" data-filter="trust" aria-pressed="false">Trust &amp; Policies</button>
-                        <button class="pill-tab" type="button" data-filter="offices" aria-pressed="false">Offices</button>
+                    <div class="filter-bar faq-filters" role="group" aria-label="Filter questions by topic" data-faq-filters data-filter-bar="topic" hidden>
+                        <button class="filter-pill is-active" type="button" data-filter="all" data-label="All" aria-pressed="true">All<span class="filter-pill-count">12<span class="visually-hidden"> questions</span></span></button>
+                        <span class="filter-bar-divider" aria-hidden="true"></span>
+                        <button class="filter-pill" type="button" data-filter="pricing" data-label="Pricing & Booking" aria-pressed="false">Pricing &amp; Booking<span class="filter-pill-count">4<span class="visually-hidden"> questions</span></span></button>
+                        <button class="filter-pill" type="button" data-filter="cleaning" data-label="Your Cleaning" aria-pressed="false">Your Cleaning<span class="filter-pill-count">3<span class="visually-hidden"> questions</span></span></button>
+                        <button class="filter-pill" type="button" data-filter="trust" data-label="Trust & Policies" aria-pressed="false">Trust &amp; Policies<span class="filter-pill-count">3<span class="visually-hidden"> questions</span></span></button>
+                        <button class="filter-pill" type="button" data-filter="offices" data-label="Offices" aria-pressed="false">Offices<span class="filter-pill-count">2<span class="visually-hidden"> questions</span></span></button>
                     </div>
                     <p class="visually-hidden" aria-live="polite" data-faq-status></p>
 
